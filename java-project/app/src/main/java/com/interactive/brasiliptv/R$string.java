@@ -695,8 +695,6 @@ public final class R$string {
    public static final int get_md5_fail = 2131886771;
    public static final int getting_epg = 2131886772;
    public static final int goal = 2131886773;
-   public static final int google_api_key = 2131886774;
-   public static final int google_app_id = 2131886775;
    public static final int google_crash_reporting_api_key = 2131886776;
    public static final int google_storage_bucket = 2131886777;
    public static final int grant_permission = 2131886778;

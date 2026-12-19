@@ -63,9 +63,10 @@ final class HomeActivity$c extends l implements me.l {
             y.a.c(this.a.S4(), UserCenterActivity.class, Boolean.TRUE, HomeActivity$c$f.a);
             break;
          case 5:
-            new lc.b(this.a)
-               .n("android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE")
-               .subscribe(new a(new HomeActivity$c$g(this.a)));
+            this.a.h0(
+               new lc.b(this.a)
+                  .n("android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE")
+                  .subscribe(new a(new HomeActivity$c$g(this.a))));
             break;
          case 6:
             m1 var2 = m1.a;

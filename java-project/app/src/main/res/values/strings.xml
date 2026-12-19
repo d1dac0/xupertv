@@ -698,8 +698,6 @@ Please check your network connection and try again"</string>
     <string name="get_md5_fail">Failed to obtain the installation package, please contact customer service (md5)</string>
     <string name="getting_epg">Getting the program</string>
     <string name="goal">Goal</string>
-    <string name="google_api_key" translatable="false">A0123456789abcdef0123456789abcdef012345</string>
-    <string name="google_app_id">1:648568768538:android:102c69c1f8d590a1f729a3</string>
     <string name="google_crash_reporting_api_key" translatable="false"></string>
     <string name="google_storage_bucket">mgs-free-e6046.appspot.com</string>
     <string name="grant_permission">Grant Permission</string>
