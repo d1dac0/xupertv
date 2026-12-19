@@ -6430,8 +6430,6 @@
     <public type="string" name="get_md5_fail" id="0x7f1202b3" />
     <public type="string" name="getting_epg" id="0x7f1202b4" />
     <public type="string" name="goal" id="0x7f1202b5" />
-    <public type="string" name="google_api_key" id="0x7f1202b6" />
-    <public type="string" name="google_app_id" id="0x7f1202b7" />
     <public type="string" name="google_crash_reporting_api_key" id="0x7f1202b8" />
     <public type="string" name="google_storage_bucket" id="0x7f1202b9" />
     <public type="string" name="grant_permission" id="0x7f1202ba" />
