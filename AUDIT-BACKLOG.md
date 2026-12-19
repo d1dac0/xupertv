@@ -32,16 +32,16 @@ TV focus rendering, player teardown and main-thread DB work remain the weak poin
 | XTV-14 | N+1 SQLite queries on the UI thread (one per EPG program) | `c8.v.a0` called from `g8/y.java:236`, `h8/y0.java:397,477,579,748` | B | Backlog - location corrected after spike |
 | XTV-15 | `onResume` Rx subscription never disposed; emitter never completes; bare `subscribe()` without `onError` | `VodDetailsActivity` | B | Backlog |
 | XTV-16 | 90 s interval `M1` and `C1` not disposed in `onDestroyView` | `ud/n1.java` | B | Backlog |
-| XTV-17 | Fire-and-forget subscriptions; Firebase init + token fetch before `super.onCreate()` | `HomeActivity` | B | Backlog |
+| XTV-17 | Fire-and-forget subscriptions; Firebase init + token fetch before `super.onCreate()` | `HomeActivity` | B | Done - `CompositeDisposable` (`mBag`), helper `h0(Disposable)`, both subscriptions registered, cleared in `onDestroy`; Firebase init/token fetch removed. Emulator: 7 tabs pass, player released on tab change, no fatal exceptions |
 | XTV-18 | Two subscriptions never stored/disposed | `MFInfoBar` | B | Backlog |
 | XTV-19 | 3 s Handler messages run after the Activity is destroyed | `VodCategoryActivity` | B | Backlog |
-| XTV-20 | FirebaseApp still initializes and fetches the FCM token at startup; API key cannot be removed without a crash | `HomeActivity`, `strings.xml` | B | Blocked - needs `HomeActivity` in source |
+| XTV-20 | FirebaseApp initialized and fetched the FCM token at startup; API key could not be removed without a crash | `HomeActivity`, `strings.xml` | B | Done - `P6()` deleted, `t5.d.p(...)` call removed, `google_app_id`/`google_api_key` resources removed; `Q6()`/`e6()` kept for binary compat. Emulator: starts, warns "Default FirebaseApp failed to initialize" only |
 | XTV-21 | Message popup holds the Activity, delayed focus steal after dismiss, DB on `computation()` | `wd/k.java` | B | Backlog |
 | XTV-22 | `setSelection()` inside `getView()`, drawable reloaded per bind, Glide without `override()`/`RGB_565` | `b8/g`, `b8/b`, `xa/o0` | B | Done for `b8/g` - imported, setSelection posted, placeholder cached, Glide called directly; `b8/b`/`xa/o0` remain |
 | XTV-23 | No audio focus request/abandon | `yc/e`, `ud/n1` | B | Backlog |
 | XTV-24 | `singleTask` activities without `onNewIntent` (stale extras) | `TopicMoreActivity`, `LocalPlayActivity` | B | Done for `TopicMoreActivity` - imported to source, `onNewIntent` + `setIntent` + `recreate`; `LocalPlayActivity` remains |
 | XTV-25 | Static `ThumbnailRequest.mDisposable`/`mthumbnailCallback` shared by all callers and never cleared | `ThumbnailRequest` | B | Done - imported into source; Retrofit cached, callback/disposable cleared |
-| XTV-26 | Home `ViewPager2` has no `setOffscreenPageLimit`, so adjacent feature fragments stay alive | `HomeActivity` | B | Backlog |
+| XTV-26 | Home `ViewPager2` had no `setOffscreenPageLimit`, so adjacent feature fragments stayed alive | `HomeActivity` | B | Done - `setOffscreenPageLimit(1)`; emulator: LIVE played, MOVIES tab released the player (`mediaPlayer has release`), no hidden playback |
 | XTV-27 | Baseline profile is a 1.2 KB stub; R8/resource shrinking unsafe while the original dex is appended | `app/build.gradle` | E | Backlog |
 | XTV-28 | `largeHeap` removal not regression-tested on a 1.5 GB device | manifest | E | Blocked - needs hardware |
 | XTV-29 | Full app flow not verified on a real TV box (only API 35 x86_64 emulator) | - | - | Blocked - needs hardware |

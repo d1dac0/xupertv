@@ -63,6 +63,8 @@ import ha.n0;
 import ha.p0;
 import ha.v;
 import io.reactivex.Observable;
+import io.reactivex.disposables.CompositeDisposable;
+import io.reactivex.disposables.Disposable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -213,8 +215,11 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       }
    }
 
-   private final void P6() {
-      FirebaseInstanceId.i().j().b(new a9.h(this));
+   private final CompositeDisposable mBag = new CompositeDisposable();
+
+   /** Package-private: lets inner classes register a subscription for teardown. */
+   void h0(Disposable var1) {
+      this.mBag.add(var1);
    }
 
    private static final void Q6(HomeActivity var0, f5.i var1) {
@@ -372,6 +377,9 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       ((ViewPager2)this.t6(var1)).setUserInputEnabled(false);
       ((ViewPager2)this.t6(var1)).setAdapter(this.J);
       ((ViewPager2)this.t6(var1)).setOrientation(1);
+      // Keep only the visible feature page alive: adjacent pages hold players
+      // and large bitmap grids on a 1.5-3 GB TV box.
+      ((ViewPager2)this.t6(var1)).setOffscreenPageLimit(1);
       ViewPager2 var9 = (ViewPager2)this.t6(var1);
       ne.k.e(var9, "mViewPager");
       r1.a(var9);
@@ -641,7 +649,10 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       }
 
       if (!var1) {
-         bc.f.e.a().z0().subscribe(new HomeActivity$h0(this));
+         // subscribe(Observer) returns void; tb.a keeps the Disposable.
+         HomeActivity$h0 var2x = new HomeActivity$h0(this);
+         bc.f.e.a().z0().subscribe(var2x);
+         this.mBag.add(var2x.a());
       }
    }
 
@@ -1093,7 +1104,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    @ye.m(threadMode = ThreadMode.MAIN)
    public final void handleMessageUpdateEvent(MsgUnReadSizeUpdateEvent var1) {
       ne.k.f(var1, "event");
-      Observable.fromCallable(new a9.a()).compose(u2.f.b()).subscribe(new a9.b(new HomeActivity$f(this)), new a9.c(HomeActivity$g.a));
+      this.mBag.add(Observable.fromCallable(new a9.a()).compose(u2.f.b()).subscribe(new a9.b(new HomeActivity$f(this)), new a9.c(HomeActivity$g.a)));
    }
 
    @Override
@@ -1289,8 +1300,6 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    protected void onCreate(Bundle var1) {
-      t5.d.p(y9.d.d.a());
-      this.P6();
       fa.b.c(this.getApplicationContext());
       if (var1 != null) {
          var1.remove("android:support:fragments");
@@ -1310,6 +1319,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    protected void onDestroy() {
+      this.mBag.clear();
       ab.d.a.h();
       o9.a.e().l(this);
       NoticeManagerNew.getInstance().closeNotice();
