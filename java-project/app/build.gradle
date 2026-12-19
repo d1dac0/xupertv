@@ -11,8 +11,8 @@ android {
         applicationId 'com.lite.fczx'
         minSdk 19
         targetSdk 33
-        versionCode 43404
-        versionName '4.34.4'
+        versionCode 43405
+        versionName '4.34.5'
         multiDexEnabled true
         vectorDrawables {
             useSupportLibrary = true

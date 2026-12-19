@@ -22,6 +22,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
    private MainUpView mMainUpView;
    private RectF mShadowPaddingRect;
    private RectF mUpPaddingRect = new RectF(0.0F, 0.0F, 0.0F, 0.0F);
+   private final Rect mTmpRect = new Rect();
 
    public BaseEffectBridgeWrapper() {
       this.mShadowPaddingRect = new RectF(0.0F, 0.0F, 0.0F, 0.0F);
@@ -120,7 +121,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
          RectF var6 = this.getDrawShadowRect();
          int var2 = this.getMainUpView().getWidth();
          int var3 = this.getMainUpView().getHeight();
-         Rect var4 = new Rect();
+         Rect var4 = this.mTmpRect;
          var5.getPadding(var4);
          var5.setBounds(
             -var4.left - (int)Math.rint(var6.left),
@@ -138,7 +139,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
          RectF var5 = this.getDrawUpRect();
          int var2 = this.getMainUpView().getWidth();
          int var3 = this.getMainUpView().getHeight();
-         Rect var4 = new Rect();
+         Rect var4 = this.mTmpRect;
          var6.getPadding(var4);
          var6.setBounds(
             -var4.left - (int)Math.rint(var5.left),

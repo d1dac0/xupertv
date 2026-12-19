@@ -22,6 +22,12 @@ project/
 emulator-*.png
 *.log
 
+# Signing material - never commit
+*.jks
+*.keystore
+keystore.properties
+.keystores/
+
 # IDE / OS
 .idea/
 *.iml

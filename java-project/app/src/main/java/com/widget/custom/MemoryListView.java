@@ -61,7 +61,9 @@ public class MemoryListView extends ListView {
                if (var4 == var5) {
                   OnItemSelectedListener var10 = this.getOnItemSelectedListener();
                   var2 = this.forceToSelectPosition;
-                  var10.onItemSelected(null, null, var2, var2);
+                  if (var10 != null) {
+                     var10.onItemSelected(null, null, var2, var2);
+                  }
                } else {
                   this.setSelectionTriggerItemSelect(var4);
                }
