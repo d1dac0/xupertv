@@ -1,0 +1,25 @@
+package com.adimage.view;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.util.AttributeSet;
+import android.util.Log;
+import androidx.appcompat.widget.r;
+
+public class TraceAdImageView extends r {
+   public TraceAdImageView(Context var1, AttributeSet var2) {
+      super(var1, var2);
+   }
+
+   protected void onDraw(Canvas var1) {
+      try {
+         super.onDraw(var1);
+      } catch (RuntimeException var3) {
+         StringBuilder var4 = new StringBuilder();
+         var4.append("find exception and view is ");
+         var4.append(this);
+         Log.e("TraceAdImageView", var4.toString());
+         throw var3;
+      }
+   }
+}

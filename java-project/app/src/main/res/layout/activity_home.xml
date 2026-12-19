@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.module.view.AdvertiseLayout android:id="@id/adLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:ad_type="apk_home_page" app:defaultBgId="@color/color_0b0b0b"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.module.view.notice.NoticeTextView android:textSize="16.0sp" android:textColor="@color/color_ff3333" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@id/mTextNotice" android:background="@color/color_1a1a1a" android:paddingLeft="6.0dp" android:visibility="gone" android:layout_width="700.0dp" android:layout_height="32.0dp" android:layout_marginLeft="128.0dp" android:layout_marginTop="57.0dp" android:singleLine="true" android:includeFontPadding="false" android:drawablePadding="7.0dp" android:marqueeRepeatLimit="marquee_forever" app:noticeType="home" app:parentDuplicateVisibility="false" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/mViewPager" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="93.0dp" />
+    <View android:id="@id/mGridTabBg" android:background="@drawable/shape_home_tab_bg" android:layout_width="420.0dp" android:layout_height="match_parent" />
+    <com.open.leanback.widget.VerticalGridView android:id="@id/mGridTab" android:paddingTop="159.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="236.0dp" android:layout_height="600.0dp" app:focusOutEnd="true" />
+    <com.core.sysopt.mark.live.NotificationBarRootView android:orientation="horizontal" android:id="@id/mViewLogo" android:layout_width="300.0dp" android:layout_height="67.0dp" android:layout_marginTop="28.0dp" android:layout_marginStart="43.0dp">
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@mipmap/icon_home_app" />
+            <ImageView android:id="@id/mIvLogoCover" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <TextView android:textSize="19.0sp" android:textColor="@color/color_font_main" android:id="@id/mTextAppName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6.0dp" android:layout_marginTop="25.0dp" android:text="@string/app_name" android:alpha="0.7" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/color_b3b3b3" android:layout_gravity="center_vertical" android:id="@id/mTextAreaFlag" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7.0dp" />
+        </LinearLayout>
+    </com.core.sysopt.mark.live.NotificationBarRootView>
+    <com.vod.view.NotificationBar android:gravity="right" android:layout_gravity="right" android:orientation="horizontal" android:id="@id/mNotificationBar" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-40.0dp" android:layout_marginRight="39.0dp" />
+</com.module.view.AdvertiseLayout>

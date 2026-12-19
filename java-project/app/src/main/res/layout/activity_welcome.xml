@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.core.sysopt.mark.welcome.WelcomeRootView android:gravity="center" android:orientation="vertical" android:background="@drawable/img_welcome_loading1" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rs="http://schemas.android.com/apk/res-auto">
+    <com.adimage.view.LaunchAdView android:id="@id/launchAd" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+    <TextView android:textSize="60.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/mTextAppName" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="xuper" android:includeFontPadding="false" />
+    <TextView android:textSize="19.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/mTextAreaFlag" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+    <TextView android:textSize="19.0sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/mTextVersion" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+    <com.core.sysopt.mark.TraceRecycledImageView android:id="@id/mImgLoading" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
+</com.core.sysopt.mark.welcome.WelcomeRootView>

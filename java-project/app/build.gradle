@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lite.fczx'
+    compileSdk 36
+    buildToolsVersion '36.1.0'
+
+    defaultConfig {
+        applicationId 'com.lite.fczx'
+        minSdk 19
+        targetSdk 33
+        versionCode 43404
+        versionName '4.34.4'
+        multiDexEnabled true
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+        // Brazilian product: keep only the locales that are actually used.
+        // This removes ~70 unused locale configurations from the APK.
+        resConfigs 'pt', 'en', 'es'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        encoding 'UTF-8'
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    androidResources {
+        additionalParameters.addAll('--stable-ids', "${projectDir.absolutePath}/stable-ids.txt")
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    // One APK per ABI (plus a universal fallback): the two native sets are
+    // 31.7 MB together and no device needs both.
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a'
+            universalApk true
+        }
+    }
+}
+
+dependencies {
+    // Classes of the original APK, used only for compilation. At runtime they
+    // come from the original dex files appended to the APK by hybridDebug.
+    compileOnly files('libs/xupertv-classes.jar')
+}
+
+tasks.register('hybridDebug') {
+    dependsOn 'assembleDebug'
+    doLast {
+        def apkDir = layout.buildDirectory.dir('outputs/apk/debug').get().asFile
+        // ABI splits produce several APKs; hybridize every one of them.
+        def apks = fileTree(apkDir) { include '*.apk' }.files.sort { it.name }
+        if (apks.isEmpty()) {
+            throw new GradleException("no APK found in " + apkDir)
+        }
+        apks.each { apk ->
+            exec {
+                commandLine 'python', rootProject.file('hybridize.py').absolutePath,
+                        apk.absolutePath,
+                        rootProject.file('original-dex').absolutePath
+            }
+        }
+    }
+}

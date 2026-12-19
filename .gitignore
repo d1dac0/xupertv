@@ -1,0 +1,29 @@
+# Build outputs
+**/build/
+**/.gradle/
+
+# Machine-specific SDK paths
+local.properties
+**/local.properties
+
+# Reference / decompiled trees (regenerable from the APK)
+decompiled/
+java-project/reference-jadx/
+java-project/reference-vineflower/
+java-project/reference-pending/
+project/
+
+# Binary inputs and packaged outputs
+*.apk
+*.aab
+*.apks
+
+# Screenshots and logs
+emulator-*.png
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
