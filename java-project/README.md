@@ -167,6 +167,37 @@ unreachable through these entry points. To physically delete them, they must
 be brought into the source build (`md.d`, `md.b`, `ha.f1`, `wd.k`, `y9.d`,
 `x8.p`, `o9.a`, `u9.d`) and their decompile errors fixed.
 
+## Instrumentation tests
+
+`app/src/androidTest/java/com/lite/fczx/AppSmokeTest.java` is a smoke test that starts the target application and checks its context.
+
+The standard Gradle path does not work for this hybrid build: `gradle :app:connectedDebugAndroidTest` installs the plain Gradle APK, which lacks the ~1,000 classes that live in the original dex files, so the target `Application` (`com.interactive.brasiliptv.app.AppWrapper`) cannot be instantiated:
+
+```
+java.lang.ClassNotFoundException: Didn't find class "com.interactive.brasiliptv.app.AppWrapper"
+```
+
+Run the test manually against the hybrid APK instead:
+
+```
+gradle :app:hybridDebug
+adb install -r app/build/outputs/apk/debug/app-universal-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w com.lite.fczx.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Expected output:
+
+```
+com.lite.fczx.AppSmokeTest:.
+
+Time: 0.043
+
+OK (1 test)
+```
+
+Use the APK that matches the device ABI (or the universal one).
+
 ## Known limitations
 
 - Use JDK 17. JDK 21 hits a javac crash on the decompiled signatures.
