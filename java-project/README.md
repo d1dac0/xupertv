@@ -19,10 +19,44 @@ Rebuild of `com.lite.fczx` 4.34.4 (versionCode 43404) from the original APK
 
 ## Build
 
-Requirements: JDK 17, Android SDK (compileSdk 36, build tools 36.1.0), Gradle 8.13, Python.
+### Required versions
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| JDK | 17 | Set `JAVA_HOME` to it. JDK 21 hits a javac crash on the decompiled signatures. |
+| Gradle | 8.13 | No wrapper is committed; install Gradle 8.13 and run it from `java-project/`. |
+| Android SDK platform | 36 (`android-36`) | `compileSdk 36`. |
+| Android build-tools | 36.1.0 | Pinned by `app/build.gradle` (`buildToolsVersion '36.1.0'`). |
+| Python | 3 | Used by `hybridize.py` (and the scripts in `tools/`). |
+
+### Clean clone
 
 ```
-set JAVA_HOME=C:\Users\diema\tools\jdk17
+git clone https://github.com/d1dac0/xupertv.git
+cd xupertv/java-project
+copy local.properties.example local.properties
+```
+
+Then edit `sdk.dir` in `local.properties` to point at your Android SDK (it is
+git-ignored; never put secrets in it). Install the SDK pieces with
+`sdkmanager "platforms;android-36" "build-tools;36.1.0"` if they are missing.
+
+### Environment check
+
+Before building, validate the machine setup:
+
+```
+powershell -ExecutionPolicy Bypass -File java-project/tools/check_build_env.ps1
+```
+
+It checks the JDK 17 in `JAVA_HOME`, the SDK path from `local.properties`,
+build-tools 36.1.0, platform android-36 and Python 3, reports whether
+`keystore.properties` exists, and exits 1 with a list of what is missing.
+
+### Build
+
+```
+set JAVA_HOME=C:\tools\jdk17
 gradle :app:hybridDebug
 ```
 
