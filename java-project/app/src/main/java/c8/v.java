@@ -96,6 +96,7 @@ public final class v implements xb.a {
             var12 = var9.iterator();
          } catch (JsonSyntaxException var5) {
             var5.printStackTrace();
+            DiagnosticsLog.append("Epg", "Failed to iterate EPG programs for channel " + var1 + " on " + var2 + ": " + Log.getStackTraceString(var5));
             return null;
          }
 
@@ -108,6 +109,7 @@ public final class v implements xb.a {
                ((EpgProgram)var12.next()).setType("1");
             } catch (JsonSyntaxException var4) {
                var4.printStackTrace();
+               DiagnosticsLog.append("Epg", "Failed to read EPG program entries for channel " + var1 + " on " + var2 + ": " + Log.getStackTraceString(var4));
                break;
             }
          }
@@ -825,6 +827,7 @@ public final class v implements xb.a {
          var5 = var17.parse(var16).getTime();
       } catch (ParseException var14) {
          var14.printStackTrace();
+         DiagnosticsLog.append("Epg", "Failed to parse EPG time range '" + var12 + "' - '" + var16 + "': " + Log.getStackTraceString(var14));
          return var2;
       }
 
@@ -1288,6 +1291,7 @@ public final class v implements xb.a {
             Collections.sort(var1, var3);
          } catch (Exception var4) {
             var4.printStackTrace();
+            DiagnosticsLog.append("Epg", "Failed to sort EPG programs: " + Log.getStackTraceString(var4));
          }
       }
    }
