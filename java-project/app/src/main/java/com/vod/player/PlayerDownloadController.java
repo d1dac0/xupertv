@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.View;
 import com.module.bean.AudioInfoUtil;
 import com.module.bean.RecordAudioInfoBean;
+import com.module.diagnostics.PlaybackErrorReporter;
 import com.module.view.MFInfoBar;
 import com.request.bean.SubTitleFileList;
 import com.request.bean.SubTitleItemData;
@@ -174,6 +175,7 @@ public final class PlayerDownloadController {
    /** EventBus hook for a failed subtitle download report. */
    public final void onSubtitleDownloadError(SubtitleDownloadErrorEvent event) {
       ne.k.f(event, "event");
+      PlaybackErrorReporter.record("subtitle-download", -1, -1, event.getErrorMessage(), null);
       host.logDownloadError("Download subtitle error message:" + event.getErrorMessage());
       xa.m1.a.K(event.getProgramId(), event.getErrorMessage());
    }

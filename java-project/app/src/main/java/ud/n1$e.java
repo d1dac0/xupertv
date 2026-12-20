@@ -2,6 +2,7 @@ package ud;
 
 import android.content.Context;
 import android.view.KeyEvent;
+import com.module.diagnostics.PlaybackErrorReporter;
 import com.vod.R$string;
 import xa.x0;
 
@@ -20,6 +21,7 @@ public final class n1$e implements x0.a {
    @Override
    public void b(boolean var1, boolean var2, String var3) {
       ne.k.f(var3, "errCode");
+      PlaybackErrorReporter.record("vod-player-stability", var1 ? 1 : 0, var2 ? 1 : 0, var3, null);
       if (!var2) {
          ed.d var5 = n1.Ua(this.a);
          ed.d var9 = var5;
