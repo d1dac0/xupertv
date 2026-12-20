@@ -19,10 +19,44 @@ Rebuild of `com.lite.fczx` 4.34.4 (versionCode 43404) from the original APK
 
 ## Build
 
-Requirements: JDK 17, Android SDK (compileSdk 36, build tools 36.1.0), Gradle 8.13, Python.
+### Required versions
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| JDK | 17 | Set `JAVA_HOME` to it. JDK 21 hits a javac crash on the decompiled signatures. |
+| Gradle | 8.13 | No wrapper is committed; install Gradle 8.13 and run it from `java-project/`. |
+| Android SDK platform | 36 (`android-36`) | `compileSdk 36`. |
+| Android build-tools | 36.1.0 | Pinned by `app/build.gradle` (`buildToolsVersion '36.1.0'`). |
+| Python | 3 | Used by `hybridize.py` (and the scripts in `tools/`). |
+
+### Clean clone
 
 ```
-set JAVA_HOME=C:\Users\diema\tools\jdk17
+git clone https://github.com/d1dac0/xupertv.git
+cd xupertv/java-project
+copy local.properties.example local.properties
+```
+
+Then edit `sdk.dir` in `local.properties` to point at your Android SDK (it is
+git-ignored; never put secrets in it). Install the SDK pieces with
+`sdkmanager "platforms;android-36" "build-tools;36.1.0"` if they are missing.
+
+### Environment check
+
+Before building, validate the machine setup:
+
+```
+powershell -ExecutionPolicy Bypass -File java-project/tools/check_build_env.ps1
+```
+
+It checks the JDK 17 in `JAVA_HOME`, the SDK path from `local.properties`,
+build-tools 36.1.0, platform android-36 and Python 3, reports whether
+`keystore.properties` exists, and exits 1 with a list of what is missing.
+
+### Build
+
+```
+set JAVA_HOME=C:\tools\jdk17
 gradle :app:hybridDebug
 ```
 
@@ -39,6 +73,33 @@ adb install -r app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
 adb shell am start -n com.lite.fczx/com.interactive.brasiliptv.ui.activity.WelcomeActivity
 ```
 
+## Release (CI)
+
+`.github/workflows/release.yml` builds and publishes a release when a tag
+matching `v*` is pushed. Required repository secrets
+(Settings > Secrets and variables > Actions):
+
+| Secret | Contents |
+| --- | --- |
+| `XTV_KEYSTORE_BASE64` | Release keystore, base64-encoded: `base64 -w0 xupertv-release.jks` |
+| `XTV_KEYSTORE_PASSWORD` | Keystore password |
+| `XTV_KEY_ALIAS` | Key alias |
+| `XTV_KEY_PASSWORD` | Key password (falls back to the keystore password when empty) |
+
+The workflow decodes the keystore, writes `keystore.properties` (git-ignored),
+runs `gradle :app:hybridDebug` and attaches the APKs to the GitHub release. If
+`XTV_KEYSTORE_BASE64` is not set, it still builds and uploads debug-signed APKs
+as artifacts, but publishes no release.
+
+Release steps:
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle` and commit to `main`.
+2. Tag and push it: `git tag v4.34.5 && git push origin v4.34.5`.
+3. Wait for the `Release` workflow and check the GitHub release.
+
+Back up `xupertv-release.jks` and its passwords offline: losing them blocks all
+future updates, because Android only installs an update signed with the same key.
+
 ## How it works
 
 The APK is rebuilt from the original resources, manifest, assets and native
@@ -49,14 +110,40 @@ names, the source classes stay binary compatible with the original ones.
 
 ## Source coverage
 
-- 711 app source files compile in this build and are
-  verified on the emulator: the APK installs, the app starts and reaches the
-  LIVE home screen with the channel list.
-- 1,060 other app source files are in `reference-pending/java` and come from
-  the original dex files at runtime.
+The build is hybrid: classes under `app/src/main/java` are compiled from
+source, and every other class of the original APK is loaded from the appended
+original dex files. `tools/source_coverage.py` measures that split instead of
+estimating it: it counts the source classes (`R`/`R$*` excluded) and the
+`.class` entries of `app/libs/xupertv-classes.jar` (the original APK classes,
+`compileOnly`), then ranks the packages that are still binary-only.
+
+Current snapshot (2026-12-20):
+
+- 529 source classes against 16,401 classes in the jar, so about 3.2% of the
+  app's classes are source-backed (530 when inner classes of source files are
+  included). The rest is binary-only.
+- Largest binary-only packages: `h8` (305), `com.request.result` (209), `ac`
+  (195), `l8` (192), `s8` (184), `c6` (133), `antlr` (131), `kd` (129).
+- The percentage is low because the jar holds every packaged library
+  (androidx, Kotlin, RxJava, Umeng, ...), not only app code. The ranking hides
+  known third-party prefixes; the rows that remain are mostly app or
+  obfuscated code.
+- The build is verified on the emulator: the APK installs, the app starts and
+  reaches the LIVE home screen with the channel list.
 - Known gap: the full Vineflower tree is syntactically valid but still has
   semantic errors (generics, synthetic members), so a 100% source build is not
   there yet.
+
+Run it (it is a report, it always exits 0):
+
+```
+python java-project/tools/source_coverage.py
+python java-project/tools/source_coverage.py --markdown   # for an issue or PR
+python java-project/tools/source_coverage.py --all-packages
+```
+
+`--all-packages` keeps third-party packages in the ranking; `--source-dir` and
+`--jar` point the tool at another tree.
 
 ## Update functionality removed
 

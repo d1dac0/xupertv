@@ -6,6 +6,7 @@ import hashlib
 import os
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 apk = sys.argv[1]
@@ -39,8 +40,8 @@ if os.path.isdir(bt_root):
         build_tools = os.path.join(bt_root, versions[0])
 if not build_tools:
     sys.exit("build-tools not found under " + bt_root)
-zipalign = os.path.join(build_tools, "zipalign.exe")
-apksigner = os.path.join(build_tools, "apksigner.bat")
+zipalign = os.path.join(build_tools, "zipalign.exe" if os.name == "nt" else "zipalign")
+apksigner = os.path.join(build_tools, "apksigner.bat" if os.name == "nt" else "apksigner")
 
 # Hashes of the dex files that get appended. If a previous run already
 # appended them, drop those entries first so the task is idempotent instead of
@@ -78,9 +79,31 @@ os.replace(tmp, apk)
 aligned = apk + ".aligned"
 subprocess.run([zipalign, "-f", "4", apk, aligned], check=True)
 signed = apk + ".signed"
-subprocess.run([apksigner, "sign", "--ks", keystore, "--ks-pass", "pass:" + ks_pass,
-                "--key-pass", "pass:" + key_pass, "--ks-key-alias", key_alias,
-                "--out", signed, aligned], check=True)
+
+
+def write_password_file(password):
+    """Write a password to a private temp file for apksigner's file: scheme."""
+    fd, path = tempfile.mkstemp(prefix="apksigner-", suffix=".pass")
+    try:
+        os.write(fd, password.encode("utf-8"))
+    finally:
+        os.close(fd)
+    os.chmod(path, 0o600)
+    return path
+
+
+ks_pass_file = write_password_file(ks_pass)
+key_pass_file = write_password_file(key_pass)
+try:
+    subprocess.run([apksigner, "sign", "--ks", keystore, "--ks-pass", "file:" + ks_pass_file,
+                    "--key-pass", "file:" + key_pass_file, "--ks-key-alias", key_alias,
+                    "--out", signed, aligned], check=True)
+finally:
+    for path in (ks_pass_file, key_pass_file):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
 os.replace(signed, apk)
 os.remove(aligned)
 print("hybrid APK ready:", apk)
