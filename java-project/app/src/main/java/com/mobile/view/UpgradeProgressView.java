@@ -24,6 +24,11 @@ public class UpgradeProgressView extends View {
    private Paint e;
    private Paint f;
    private final RectF g = new RectF();
+   private int mCachedWidth = -1;
+   private int mCachedHeight = -1;
+   private int mStartColor;
+   private int mEndColor;
+   private LinearGradient mGradient;
 
    public UpgradeProgressView(Context var1, AttributeSet var2) {
       super(var1, var2);
@@ -72,18 +77,25 @@ public class UpgradeProgressView extends View {
       super.onMeasure(var1, var2);
       this.b = this.getMeasuredHeight() * 1.0F / 2.0F;
       this.d.setStrokeWidth(this.getMeasuredHeight());
-      float var4 = this.getMeasuredWidth();
-      float var3 = this.getMeasuredHeight();
-      var2 = this.getResources().getColor(R$color.download_progress_start_color);
-      var1 = this.getResources().getColor(R$color.download_progress_end_color);
-      TileMode var5 = TileMode.CLAMP;
-      LinearGradient var10 = new LinearGradient(0.0F, 0.0F, var4, var3, new int[]{var2, var1}, null, var5);
-      this.e.setShader(var10);
+      int var4 = this.getMeasuredWidth();
+      int var3 = this.getMeasuredHeight();
+      // The gradient only depends on the measured size and the two colors, so
+      // rebuild it (and look the colors up) only when the size changes.
+      if (this.mGradient == null || this.mCachedWidth != var4 || this.mCachedHeight != var3) {
+         this.mCachedWidth = var4;
+         this.mCachedHeight = var3;
+         this.mStartColor = this.getResources().getColor(R$color.download_progress_start_color);
+         this.mEndColor = this.getResources().getColor(R$color.download_progress_end_color);
+         this.mGradient = new LinearGradient(
+            0.0F, 0.0F, var4, var3, new int[]{this.mStartColor, this.mEndColor}, null, TileMode.CLAMP);
+      }
+
+      this.e.setShader(this.mGradient);
       this.e.setStrokeWidth(this.getMeasuredHeight());
       FontMetrics var11 = this.f.getFontMetrics();
-      var3 = this.b;
-      var4 = var11.bottom;
-      this.c = var3 + (var4 - var11.top) / 2.0F - var4;
+      float var6 = this.b;
+      float var7 = var11.bottom;
+      this.c = var6 + (var7 - var11.top) / 2.0F - var7;
    }
 
    public void setInvalid(boolean var1) {

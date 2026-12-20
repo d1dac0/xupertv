@@ -19,16 +19,23 @@ public final class DefaultDownloadDBController implements b {
    );
    public static final String h = String.format("UPDATE %s SET status=? WHERE status!=?;", "download_info");
    private final a a;
-   private final SQLiteDatabase b;
-   private final SQLiteDatabase c;
+   private SQLiteDatabase b;
 
    public DefaultDownloadDBController(Context var1, u7.a var2) {
-      a var3 = new a(var1, var2);
-      this.a = var3;
-      // One connection: SQLiteOpenHelper returns the same handle for both,
-      // and every Cursor below is closed explicitly.
-      this.b = var3.getWritableDatabase();
-      this.c = this.b;
+      // Only build the helper here; opening the database is disk I/O and is
+      // deferred to the first use so the constructor stays cheap.
+      this.a = new a(var1, var2);
+   }
+
+   // SQLiteOpenHelper hands back one shared connection, and every Cursor below
+   // is closed explicitly. Synchronized so concurrent first uses open the
+   // database exactly once.
+   private synchronized SQLiteDatabase k() {
+      if (this.b == null) {
+         this.b = this.a.getWritableDatabase();
+      }
+
+      return this.b;
    }
 
    private void h(Cursor var1, z7.a var2) {
@@ -55,13 +62,14 @@ public final class DefaultDownloadDBController implements b {
 
    @Override
    public void a(z7.b var1) {
-      this.b.execSQL(f, new Object[]{var1.d(), var1.g(), var1.b(), var1.h(), var1.f(), var1.c(), var1.e()});
+      this.k().execSQL(f, new Object[]{var1.d(), var1.g(), var1.b(), var1.h(), var1.f(), var1.c(), var1.e()});
    }
 
    @Override
    public void b(z7.a var1) {
-      this.b.delete("download_info", "_id=?", new String[]{String.valueOf(var1.h())});
-      this.b.delete("download_thread_info", "downloadInfoId=?", new String[]{String.valueOf(var1.h())});
+      SQLiteDatabase var2 = this.k();
+      var2.delete("download_info", "_id=?", new String[]{String.valueOf(var1.h())});
+      var2.delete("download_thread_info", "downloadInfoId=?", new String[]{String.valueOf(var1.h())});
    }
 
    @Override
@@ -69,7 +77,7 @@ public final class DefaultDownloadDBController implements b {
       ArrayList var1 = new ArrayList();
       Cursor var3 = null;
       try {
-         var3 = this.c.query("download_info", d, "status!=?", new String[]{String.valueOf(5)}, null, null, "createAt desc");
+         var3 = this.k().query("download_info", d, "status!=?", new String[]{String.valueOf(5)}, null, null, "createAt desc");
          while (var3.moveToNext()) {
             z7.a var6 = new z7.a();
             var1.add(var6);
@@ -91,7 +99,7 @@ public final class DefaultDownloadDBController implements b {
       ArrayList var5 = new ArrayList();
       Cursor var4 = null;
       try {
-         var4 = this.c.query("download_thread_info", e, "downloadInfoId=?", new String[]{String.valueOf(var1)}, null, null, null);
+         var4 = this.k().query("download_thread_info", e, "downloadInfoId=?", new String[]{String.valueOf(var1)}, null, null, null);
          while (var4.moveToNext()) {
             z7.b var2 = new z7.b();
             var5.add(var2);
@@ -110,19 +118,19 @@ public final class DefaultDownloadDBController implements b {
 
    @Override
    public void d(z7.b var1) {
-      this.b.delete("download_thread_info", "_id=?", new String[]{String.valueOf(var1.d())});
+      this.k().delete("download_thread_info", "_id=?", new String[]{String.valueOf(var1.d())});
    }
 
    @Override
    public void e() {
-      this.b.execSQL(h, new Object[]{4, 5});
+      this.k().execSQL(h, new Object[]{4, 5});
    }
 
    @Override
    public z7.a f(String var1) {
       Cursor var4 = null;
       try {
-         var4 = this.c.query("download_info", d, "_id=?", new String[]{var1}, null, null, "createAt desc");
+         var4 = this.k().query("download_info", d, "_id=?", new String[]{var1}, null, null, "createAt desc");
          if (var4.moveToNext()) {
             z7.a var2 = new z7.a();
             this.h(var4, var2);
@@ -141,6 +149,6 @@ public final class DefaultDownloadDBController implements b {
 
    @Override
    public void g(z7.a var1) {
-      this.b.execSQL(g, new Object[]{var1.h(), var1.m(), var1.c(), var1.n(), var1.i(), var1.k(), var1.j(), var1.l(), var1.b()});
+      this.k().execSQL(g, new Object[]{var1.h(), var1.m(), var1.c(), var1.n(), var1.i(), var1.k(), var1.j(), var1.l(), var1.b()});
    }
 }
