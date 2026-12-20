@@ -61,6 +61,8 @@ public class DiagnosticsProvider extends ContentProvider {
         if (isMainProcess(appContext)) {
             anrWatchdog = new AnrWatchdog(appContext);
             anrWatchdog.start();
+            // Bundle yesterday's crash/ANR reports for USB export, off the main thread.
+            DiagnosticsExporter.exportOnStartup(appContext);
         } else {
             DiagnosticsLog.append(TAG, "not the main process, ANR watchdog off");
         }
