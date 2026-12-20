@@ -3,8 +3,10 @@ package com.widget.custom;
 import android.content.Context;
 import android.graphics.Rect;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.widget.HorizontalScrollView;
+import com.module.diagnostics.DiagnosticsLog;
 import com.widget.R$dimen;
 import java.lang.reflect.Field;
 
@@ -39,6 +41,7 @@ public class CustomSmoothHorizontalScrollView extends HorizontalScrollView {
          this.mLastScrollField.set(this, 0);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append("SmoothScroll", "Failed to access mLastScroll: " + Log.getStackTraceString(var2));
       }
    }
 
@@ -52,6 +55,7 @@ public class CustomSmoothHorizontalScrollView extends HorizontalScrollView {
          this.scroller.setScrollDuration(var2);
       } catch (Exception var5) {
          var5.printStackTrace();
+         DiagnosticsLog.append("SmoothScroll", "Failed to replace mScroller: " + Log.getStackTraceString(var5));
       }
    }
 
@@ -112,6 +116,7 @@ public class CustomSmoothHorizontalScrollView extends HorizontalScrollView {
             var2.set(this, 0);
          } catch (IllegalAccessException var3) {
             var3.printStackTrace();
+            DiagnosticsLog.append("SmoothScroll", "Failed to reset mLastScroll on key event: " + Log.getStackTraceString(var3));
          }
       }
 

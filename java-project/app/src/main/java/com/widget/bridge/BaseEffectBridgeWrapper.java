@@ -8,9 +8,11 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
+import com.module.diagnostics.DiagnosticsLog;
 import com.widget.view.MainUpView;
 
 public class BaseEffectBridgeWrapper extends BaseEffectBridge {
@@ -176,6 +178,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
          this.flyWhiteBorder(var1, this.getMainUpView(), var2, var3);
       } catch (Exception var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("FocusEffect", "Focus border translate animation failed: " + Log.getStackTraceString(var4));
       }
    }
 
@@ -237,6 +240,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
       } catch (Exception var3) {
          this.mDrawableShadow = null;
          var3.printStackTrace();
+         DiagnosticsLog.append("FocusEffect", "Failed to load shadow drawable " + var1 + ": " + Log.getStackTraceString(var3));
       }
    }
 
@@ -259,6 +263,7 @@ public class BaseEffectBridgeWrapper extends BaseEffectBridge {
          this.mDrawableUpRect = this.mContext.getResources().getDrawable(var1);
       } catch (Exception var3) {
          var3.printStackTrace();
+         DiagnosticsLog.append("FocusEffect", "Failed to load focus rect drawable " + var1 + ": " + Log.getStackTraceString(var3));
       }
    }
 }
