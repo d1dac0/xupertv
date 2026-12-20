@@ -9,21 +9,14 @@ public final class n1$c0 implements Observer {
    final StartPlayVODResultData b;
    final int c;
 
-   n1$c0(n1 var1, StartPlayVODResultData var2, int var3) {
+   public n1$c0(n1 var1, StartPlayVODResultData var2, int var3) {
       this.a = var1;
       this.b = var2;
       this.c = var3;
    }
 
    public void a(long var1) {
-      Disposable var3 = n1.ya(this.a);
-      if (var3 != null) {
-         var3.dispose();
-      }
-
-      if (this.a.n7() != null) {
-         this.a.Y1(this.b, this.c);
-      }
+      n1.adCountdown(this.a).onTick(this.a.n7(), this.b, this.c);
    }
 
    @Override
@@ -33,11 +26,7 @@ public final class n1$c0 implements Observer {
 
    @Override
    public void onComplete() {
-      cc.s.a.b(32600);
-      cc.h0.a.q(true);
-      if (this.a.n7() != null) {
-         this.a.Y1(this.b, this.c);
-      }
+      n1.adCountdown(this.a).onFinish(this.a.n7(), this.b, this.c);
    }
 
    @Override
