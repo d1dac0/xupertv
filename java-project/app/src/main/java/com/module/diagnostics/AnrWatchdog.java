@@ -168,6 +168,7 @@ public final class AnrWatchdog {
             DiagnosticsLog.append(TAG, "wrote " + report.getName());
         } catch (Throwable writeError) {
             Log.e(TAG, "could not write ANR report", writeError);
+            DiagnosticsLog.append(TAG, "could not write ANR report: " + Log.getStackTraceString(writeError));
         } finally {
             if (writer != null) {
                 try {
@@ -190,6 +191,7 @@ public final class AnrWatchdog {
                     .getPackageInfo(appContext.getPackageName(), 0);
             writer.write("version: " + info.versionName + " (" + info.versionCode + ")\n");
         } catch (Throwable ignored) {
+            // Version metadata is optional; the report still records the ANR.
             writer.write("version: unknown\n");
         }
         writer.write("device: " + Build.MANUFACTURER + " " + Build.MODEL

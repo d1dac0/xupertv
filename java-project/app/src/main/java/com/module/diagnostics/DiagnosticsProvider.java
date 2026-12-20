@@ -101,6 +101,7 @@ public class DiagnosticsProvider extends ContentProvider {
             int nul = line.indexOf('\0');
             return nul >= 0 ? line.substring(0, nul) : line.trim();
         } catch (Throwable ignored) {
+            // /proc may be unreadable on some devices; isMainProcess falls back to true.
             return null;
         } finally {
             if (reader != null) {
@@ -127,6 +128,7 @@ public class DiagnosticsProvider extends ContentProvider {
                     writeCrashReport(appContext, thread, throwable);
                 } catch (Throwable writeError) {
                     Log.e(TAG, "could not write crash report", writeError);
+                    DiagnosticsLog.append(TAG, "could not write crash report: " + Log.getStackTraceString(writeError));
                 }
                 if (previous != null) {
                     previous.uncaughtException(thread, throwable);
@@ -203,6 +205,7 @@ public class DiagnosticsProvider extends ContentProvider {
             writer.flush();
         } catch (Exception writeError) {
             Log.e(TAG, "could not write crash report", writeError);
+            DiagnosticsLog.append(TAG, "could not write crash report: " + Log.getStackTraceString(writeError));
         } finally {
             if (writer != null) {
                 try {
@@ -226,6 +229,7 @@ public class DiagnosticsProvider extends ContentProvider {
                     .getPackageInfo(appContext.getPackageName(), 0);
             writer.write("version: " + info.versionName + " (" + info.versionCode + ")\n");
         } catch (Throwable ignored) {
+            // Version metadata is optional; the report still records the crash.
             writer.write("version: unknown\n");
         }
         writer.write("device: " + Build.MANUFACTURER + " " + Build.MODEL
