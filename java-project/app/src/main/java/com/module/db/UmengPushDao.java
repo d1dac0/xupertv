@@ -2,8 +2,10 @@ package com.module.db;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import be.h;
 import be.i;
+import com.module.diagnostics.DiagnosticsLog;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -89,6 +91,7 @@ public final class UmengPushDao {
          this.getDb().saveOrUpdate(var1);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "addMessage failed: " + Log.getStackTraceString(var2));
       }
    }
 
@@ -116,6 +119,7 @@ public final class UmengPushDao {
          }
       } catch (Exception var7) {
          var7.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "addOrUpdateUpgradeMessage failed: " + Log.getStackTraceString(var7));
       }
    }
 
@@ -130,6 +134,7 @@ public final class UmengPushDao {
          this.getDb().delete(UmengPush.class);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "deleteAllMessage failed: " + Log.getStackTraceString(var2));
       }
    }
 
@@ -146,6 +151,7 @@ public final class UmengPushDao {
          this.getDb().delete(var1);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "deleteMessage failed: " + Log.getStackTraceString(var2));
       }
    }
 
@@ -163,6 +169,7 @@ public final class UmengPushDao {
          this.getDb().delete(UmengPush.class, var3);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "deleteMessageByMsgId failed for " + var1 + ": " + Log.getStackTraceString(var2));
       }
    }
 
@@ -194,6 +201,7 @@ public final class UmengPushDao {
          var1 = this.getDb().selector(UmengPush.class).orderBy("messageTime", true).findAll();
       } catch (Exception var3) {
          var3.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "queryAllMessage failed: " + Log.getStackTraceString(var3));
          var1 = null;
       }
 
@@ -219,6 +227,7 @@ public final class UmengPushDao {
          var3 = this.getDb().selector(UmengPush.class).where("msgId", "=", var1).findFirst();
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "queryMessageByMsgId failed for " + var1 + ": " + Log.getStackTraceString(var2));
          var3 = null;
       }
 
@@ -236,6 +245,7 @@ public final class UmengPushDao {
          return (int)this.getDb().selector(UmengPush.class).count();
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "queryMessageTotal failed: " + Log.getStackTraceString(var2));
          return 0;
       }
    }
@@ -251,6 +261,7 @@ public final class UmengPushDao {
          return (int)this.getDb().selector(UmengPush.class).where("status", "=", "0").count();
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "queryMessageUnReadSize failed: " + Log.getStackTraceString(var2));
          return 0;
       }
    }
@@ -272,6 +283,7 @@ public final class UmengPushDao {
          var3.update(UmengPush.class, var6, var4);
       } catch (Exception var5) {
          var5.printStackTrace();
+         DiagnosticsLog.append(this.TAG, "updateMessageStatusByMsgId failed for " + var1 + ": " + Log.getStackTraceString(var5));
       }
    }
 
