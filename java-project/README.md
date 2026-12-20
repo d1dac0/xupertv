@@ -99,6 +99,7 @@ Release steps:
 
 Back up `xupertv-release.jks` and its passwords offline: losing them blocks all
 future updates, because Android only installs an update signed with the same key.
+The full policy (keystore, versioning, release steps, rollback, approval) is in [RELEASE.md](RELEASE.md).
 
 ## How it works
 
