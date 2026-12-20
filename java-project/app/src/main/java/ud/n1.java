@@ -57,6 +57,7 @@ import com.vod.R$layout;
 import com.vod.R$mipmap;
 import com.vod.R$string;
 import com.vod.player.PlayerAdCountdown;
+import com.vod.player.PlayerDownloadController;
 import com.vod.player.PlayerTrackController;
 import com.vod.ui.activity.VodDetailsActivity;
 import com.zhy.autolayout.AutoFrameLayout;
@@ -156,6 +157,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    private ed.d z1;
    private final PlayerAdCountdown adCountdown;
    private final PlayerTrackController trackController;
+   private final PlayerDownloadController downloadController;
 
    public n1() {
       super();
@@ -307,6 +309,236 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
             n1.this.Yb().o(0L, new g1(n1.this, var1));
          }
       });
+      this.downloadController = new PlayerDownloadController(new PlayerDownloadController.Host() {
+         @Override
+         public Context context() {
+            return n1.this.J6();
+         }
+
+         @Override
+         public Context requireContext() {
+            return n1.this.M8();
+         }
+
+         @Override
+         public AssetData assetData() {
+            return n1.this.A0;
+         }
+
+         @Override
+         public String contentId() {
+            return n1.this.a1;
+         }
+
+         @Override
+         public String currentProgramId() {
+            return n1.this.Z0;
+         }
+
+         @Override
+         public List subtitleList() {
+            return n1.this.m1;
+         }
+
+         @Override
+         public void setSubtitleIndex(int var1) {
+            n1.this.n1 = var1;
+         }
+
+         @Override
+         public void applySubtitleSelection() {
+            n1.this.ed();
+         }
+
+         @Override
+         public void setDownloadProgress(Progress var1) {
+            n1.this.y1 = var1;
+         }
+
+         @Override
+         public Progress findDownloadProgress(String var1) {
+            return f3.c.u().p(var1);
+         }
+
+         @Override
+         public db.w0 downloadDialog() {
+            return n1.this.P1;
+         }
+
+         @Override
+         public xa.x0.a upgradeKeyListener() {
+            return n1.this.Q1;
+         }
+
+         @Override
+         public ed.d videoView() {
+            return n1.this.z1;
+         }
+
+         @Override
+         public MFInfoBar infoBar() {
+            return (MFInfoBar)n1.this.ua(R$id.mInfoBar);
+         }
+
+         @Override
+         public int currentEpisode() {
+            return n1.this.G0;
+         }
+
+         @Override
+         public String seriesType() {
+            return n1.this.E0;
+         }
+
+         @Override
+         public void refreshInfoBarPlayState() {
+            n1.this.gd();
+         }
+
+         @Override
+         public void refreshPlayMenu() {
+            n1.this.kd();
+         }
+
+         @Override
+         public void registerInfoBarListeners() {
+            MFInfoBar var1 = (MFInfoBar)n1.this.ua(R$id.mInfoBar);
+            var1.setSettingFunctionListener(n1.this);
+            var1.setOnPlayMenuCallback(n1.this);
+         }
+
+         @Override
+         public void setSwitchInProgress(boolean var1) {
+            n1.this.X0 = var1;
+         }
+
+         @Override
+         public void openSubtitleAudioSettings() {
+            n1.this.wd();
+         }
+
+         @Override
+         public void showFeedbackDialog(String var1) {
+            ha.c0 var3 = ha.c0.M0.b("vod", var1);
+            androidx.fragment.app.o var4 = n1.this.N8();
+            ne.k.e(var4, "requireFragmentManager()");
+            var3.E9(var4, "FeedbackDialog");
+         }
+
+         @Override
+         public void switchEpisode(int var1) {
+            Dc(n1.this, var1, false, 2, null);
+         }
+
+         @Override
+         public void selectQuality(int var1) {
+            n1.this.Xc(var1);
+         }
+
+         @Override
+         public void logDownloadError(String var1) {
+            h2.b.b(n1.this.y0, var1);
+         }
+
+         @Override
+         public boolean hasDownloadedSources() {
+            cc.h0 var5 = cc.h0.a;
+            h0.a var7 = ((cc.h0.a)null).c;
+            List var6 = var5.i(var7);
+            return var6 != null && !var6.isEmpty();
+         }
+
+         @Override
+         public void startUpgradeDownload(HashMap var1, String var2) {
+            com.module.basemvp.a var22;
+            String var24;
+            String var16;
+            int var4 = cc.s.a.a();
+            if (var4 == 0) {
+               var4 = 20900;
+            }
+
+            label40: {
+               androidx.fragment.app.e var13 = n1.this.C6();
+               ne.k.d(var13, "null cannot be cast to non-null type com.module.basemvp.BaseMVPActivity<*>");
+               var22 = (com.module.basemvp.a)var13;
+               xa.x var17 = xa.x.a;
+               Context var14 = n1.this.M8();
+               ne.k.e(var14, "requireContext()");
+               var24 = var17.b(var14, String.valueOf(var4), false);
+               AssetData var15 = n1.this.A0;
+               if (var15 != null) {
+                  var16 = var15.getContentId();
+                  if (var16 != null) {
+                     break label40;
+                  }
+               }
+
+               var16 = "";
+            }
+
+            label35: {
+               AssetData var18 = n1.this.A0;
+               if (var18 != null) {
+                  var2 = var18.getName();
+                  if (var2 != null) {
+                     break label35;
+                  }
+               }
+
+               var2 = "";
+            }
+
+            var22.Z5(var4, false, null, var24, "apk", "vod", var16, var2, "", "", (Integer)null);
+            n1.this.T0 = false;
+            n1.this.R0 = true;
+            n1.this.S0 = true;
+         }
+
+         @Override
+         public void clearSourceDefinitions() {
+            n1.this.Q0.clear();
+         }
+
+         @Override
+         public Disposable downloadPlaylistSubscription() {
+            return n1.this.C1;
+         }
+
+         @Override
+         public void setDownloadPlaylistSubscription(Disposable var1) {
+            n1.this.C1 = var1;
+         }
+
+         @Override
+         public Disposable subscribeDefinitionBuild(HashMap var1, String var2, boolean var3) {
+            if (!var3) {
+               ne.u var25 = new ne.u();
+               ne.u var8 = new ne.u();
+               ne.u var10 = new ne.u();
+               ne.u var12 = new ne.u();
+               ArrayList var11 = new ArrayList();
+               ne.u var9 = new ne.u();
+               var9.a = new ArrayList();
+               List var21 = cc.h0.a.j(((cc.h0.a)null).c);
+               return Observable.create(new h1(var1, var10, var12, n1.this, var11, var8, var25, var21))
+                  .compose(u2.f.a())
+                  .subscribe(new i1(new n1$r(var9, var12, n1.this, var11, var2)), new j1(n1$s.a), new k1());
+            } else {
+               ne.u var10 = new ne.u();
+               ne.u var11 = new ne.u();
+               ne.u var24 = new ne.u();
+               ne.u var22 = new ne.u();
+               ArrayList var9 = new ArrayList();
+               ne.u var7 = new ne.u();
+               var7.a = new ArrayList();
+               List var20 = cc.h0.a.j(((cc.h0.a)null).c);
+               return Observable.create(new m0(var1, var24, var22, n1.this, var9, var11, var10, var20))
+                  .compose(u2.f.a())
+                  .subscribe(new n0(new n1$i(var7, var22, n1.this, var9, var2)), new o0(n1$j.a), new p0());
+            }
+         }
+      });
    }
 
    private static final boolean Ac(me.l var0, Object var1) {
@@ -394,81 +626,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final void Fc(HashMap var1, String var2, boolean var3) {
-      com.module.basemvp.a var22;
-      String var24;
-      String var16;
-      if (!var1.isEmpty()) {
-         cc.h0 var5 = cc.h0.a;
-         h0.a var7 = ((cc.h0.a) null).c;
-         List var6 = var5.i(var7);
-         List var21 = var5.j(var7);
-         int var4;
-         if (var6 != null && !var6.isEmpty()) {
-            var4 = 0;
-         } else {
-            var4 = 1;
-         }
-
-         if (var4 != 0) {
-            var4 = cc.s.a.a();
-            if (var4 == 0) {
-               var4 = 20900;
-            }
-
-            label40: {
-               androidx.fragment.app.e var13 = this.C6();
-               ne.k.d(var13, "null cannot be cast to non-null type com.module.basemvp.BaseMVPActivity<*>");
-               var22 = (com.module.basemvp.a)var13;
-               xa.x var17 = xa.x.a;
-               Context var14 = this.M8();
-               ne.k.e(var14, "requireContext()");
-               var24 = var17.b(var14, String.valueOf(var4), false);
-               AssetData var15 = this.A0;
-               if (var15 != null) {
-                  var16 = var15.getContentId();
-                  if (var16 != null) {
-                     break label40;
-                  }
-               }
-
-               var16 = "";
-            }
-
-            label35: {
-               AssetData var18 = this.A0;
-               if (var18 != null) {
-                  var2 = var18.getName();
-                  if (var2 != null) {
-                     break label35;
-                  }
-               }
-
-               var2 = "";
-            }
-
-            var22.Z5(var4, false, null, var24, "apk", "vod", var16, var2, "", "", (Integer)null);
-            this.T0 = false;
-            this.R0 = true;
-            this.S0 = true;
-         } else {
-            ne.u var25 = new ne.u();
-            ne.u var8 = new ne.u();
-            ne.u var10 = new ne.u();
-            ne.u var12 = new ne.u();
-            ArrayList var11 = new ArrayList();
-            ne.u var9 = new ne.u();
-            var9.a = new ArrayList();
-            this.Q0.clear();
-            Disposable var23 = this.C1;
-            if (var23 != null) {
-               var23.dispose();
-            }
-
-            this.C1 = Observable.create(new h1(var1, var10, var12, this, var11, var8, var25, var21))
-               .compose(u2.f.a())
-               .subscribe(new i1(new n1$r(var9, var12, this, var11, var2)), new j1(n1$s.a), new k1());
-         }
-      }
+      this.downloadController.startPlayOrDownload(var1, var2, var3);
    }
 
    private static final Boolean Gd(n1 var0, Program var1) {
@@ -816,59 +974,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final boolean Mb(Program var1, int var2) {
-      String var7;
-      this.y1 = null;
-      g.a var5 = o3.g.h;
-      if (var5.a().q()) {
-         int var3 = var2;
-         if (var2 == -1) {
-            RecordAudioInfoBean var4 = AudioInfoUtil.INSTANCE.getAduioRecord(this.a1);
-            if (var4 != null) {
-               var3 = var4.getSourceIndex();
-            } else {
-               var3 = -1;
-            }
-         }
-
-         StringBuilder var6;
-         label32: {
-            var6 = new StringBuilder();
-            if (var1 != null) {
-               String var11 = var1.getName();
-               var7 = var11;
-               if (var11 != null) {
-                  break label32;
-               }
-            }
-
-            var7 = "";
-         }
-
-         var6.append(var7);
-         var6.append('_');
-         var6.append(var3);
-         String var8 = var6.toString();
-         Progress var12 = f3.c.u().p(var8);
-         this.y1 = var12;
-         boolean var10;
-         if (var12 != null && var12.status == 5) {
-            var10 = true;
-         } else {
-            var10 = false;
-         }
-
-         if (var10) {
-            StringBuilder var9 = new StringBuilder();
-            var9.append(var5.a().l());
-            var9.append('/');
-            var9.append(var12.filePath);
-            if (new File(var9.toString()).exists()) {
-               return true;
-            }
-         }
-      }
-
-      return false;
+      return this.downloadController.hasDownloadedEpisode(var1, var2);
    }
 
    private final void Mc() {
@@ -2006,49 +2112,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final boolean Ub(int var1) {
-      boolean var2 = rb.a.e(this.m1);
-      boolean var3 = false;
-      if (var2) {
-         return false;
-      }
-
-      List var4 = this.m1;
-      SubTitleItemData var7;
-      if (var4 != null) {
-         var7 = (SubTitleItemData)ce.j.t(var4, var1);
-      } else {
-         var7 = null;
-      }
-
-      var2 = var3;
-      if (var7 != null) {
-         var4 = var7.getFile();
-         var2 = var3;
-         if (var4 != null) {
-            Iterator var9 = var4.iterator();
-
-            while (true) {
-               var2 = var3;
-               if (!var9.hasNext()) {
-                  break;
-               }
-
-               SubTitleFileList var5 = (SubTitleFileList)var9.next();
-               if (ne.k.a(var5.getFileType(), "srt")) {
-                  var2 = var3;
-                  if (var5.getDownloadFinished()) {
-                     var2 = var3;
-                     if (var5.getDownloadError()) {
-                        var2 = true;
-                     }
-                  }
-                  break;
-               }
-            }
-         }
-      }
-
-      return var2;
+      return this.downloadController.isSubtitleDownloadFailed(var1);
    }
 
    private final void Uc() {
@@ -2096,19 +2160,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final void Wc() {
-      if (this.A0 != null) {
-         MFInfoBar var2 = (MFInfoBar)this.ua(R$id.mInfoBar);
-         ne.k.e(var2, "mInfoBar");
-         AssetData var3 = this.A0;
-         ne.k.c(var3);
-         MFInfoBar.v0(var2, var3, this.G0, this.E0, false, 8, null);
-         this.gd();
-         this.kd();
-      }
-
-      int var1 = R$id.mInfoBar;
-      ((MFInfoBar)this.ua(var1)).setSettingFunctionListener(this);
-      ((MFInfoBar)this.ua(var1)).setOnPlayMenuCallback(this);
+      this.downloadController.bindSettings();
    }
 
    private final bc.l2 Xb() {
@@ -2520,14 +2572,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    private static final void mc(n1 var0, View var1) {
       ne.k.f(var0, "this$0");
-      int var2 = R$id.mInfoBar;
-      if (((MFInfoBar)var0.ua(var2)).m0()) {
-         ((MFInfoBar)var0.ua(var2)).setSettingVisibility(false);
-      } else if (((MFInfoBar)var0.ua(var2)).l0()) {
-         ((MFInfoBar)var0.ua(var2)).U();
-      } else {
-         ((MFInfoBar)var0.ua(var2)).A0();
-      }
+      var0.downloadController.toggleSettings(var1);
    }
 
    private static final void md(me.l var0, Object var1) {
@@ -3153,7 +3198,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void A3(int var1) {
-      this.wd();
+      this.downloadController.onSettingsAction(var1);
    }
 
    @Override
@@ -3206,6 +3251,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void C4() {
+      this.downloadController.onSettingFunction();
    }
 
    public final void Cc(int var1, boolean var2) {
@@ -3719,19 +3765,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    public final boolean Tc(int var1) {
-      if (this.Ub(var1)) {
-         xa.l1 var3 = xa.l1.a;
-         Context var4 = this.M8();
-         ne.k.e(var4, "requireContext()");
-         String var2 = this.M8().getString(R$string.vod_download_subtitle_fail);
-         ne.k.e(var2, "requireContext().getStri…d_download_subtitle_fail)");
-         var3.b(var4, var2, 1, 80);
-         return false;
-      } else {
-         this.n1 = var1;
-         this.ed();
-         return true;
-      }
+      return this.downloadController.selectSubtitle(var1);
    }
 
    @Override
@@ -4020,16 +4054,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void Z(int var1) {
-      int var2 = xa.e1.a.c(var1);
-      ed.d var4 = this.z1;
-      ed.d var3 = var4;
-      if (var4 == null) {
-         ne.k.r("mVideoView");
-         var3 = null;
-      }
-
-      var3.setAspectRatio(var2);
-      xa.i1.b.d().h("play_ratio", var1);
+      this.downloadController.onAspectRatioSelected(var1);
    }
 
    public final int Zb() {
@@ -4237,13 +4262,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @ye.m(threadMode = ThreadMode.MAIN)
    public final void handleSubtitleDownloadFailReport(SubtitleDownloadErrorEvent var1) {
-      ne.k.f(var1, "event");
-      String var3 = this.y0;
-      StringBuilder var2 = new StringBuilder();
-      var2.append("Download subtitle error message:");
-      var2.append(var1.getErrorMessage());
-      h2.b.b(var3, var2.toString());
-      xa.m1.a.K(var1.getProgramId(), var1.getErrorMessage());
+      this.downloadController.onSubtitleDownloadError(var1);
    }
 
    @Override
@@ -4375,29 +4394,12 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void k0(int var1) {
-      vc.b var2;
-      if (var1 == 0) {
-         var2 = vc.b.c;
-      } else {
-         var2 = vc.b.b;
-      }
-
-      ed.d var4 = this.z1;
-      ed.d var3 = var4;
-      if (var4 == null) {
-         ne.k.r("mVideoView");
-         var3 = null;
-      }
-
-      var3.y(var2, (Integer)null, true);
-      dd.b.a.l(RangerPlayTag.VOD.getValue(), "", var2);
-      ((MFInfoBar)this.ua(R$id.mInfoBar)).setStatus(10);
-      this.X0 = false;
+      this.downloadController.onPlayerSelected(var1);
    }
 
    @Override
    public void k6(int var1) {
-      this.Tc(var1);
+      this.downloadController.onSubtitleSelected(var1);
    }
 
    @Override
@@ -4667,82 +4669,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    public final void pc(HashMap var1, String var2) {
-      com.module.basemvp.a var21;
-      String var23;
-      String var15;
-      ne.k.f(var1, "map");
-      if (!var1.isEmpty()) {
-         cc.h0 var6 = cc.h0.a;
-         h0.a var4 = ((cc.h0.a) null).c;
-         List var5 = var6.i(var4);
-         List var20 = var6.j(var4);
-         int var3;
-         if (var5 != null && !var5.isEmpty()) {
-            var3 = 0;
-         } else {
-            var3 = 1;
-         }
-
-         if (var3 != 0) {
-            var3 = cc.s.a.a();
-            if (var3 == 0) {
-               var3 = 20900;
-            }
-
-            label40: {
-               androidx.fragment.app.e var12 = this.C6();
-               ne.k.d(var12, "null cannot be cast to non-null type com.module.basemvp.BaseMVPActivity<*>");
-               var21 = (com.module.basemvp.a)var12;
-               xa.x var16 = xa.x.a;
-               Context var13 = this.M8();
-               ne.k.e(var13, "requireContext()");
-               var23 = var16.b(var13, String.valueOf(var3), false);
-               AssetData var14 = this.A0;
-               if (var14 != null) {
-                  var15 = var14.getContentId();
-                  if (var15 != null) {
-                     break label40;
-                  }
-               }
-
-               var15 = "";
-            }
-
-            label35: {
-               AssetData var17 = this.A0;
-               if (var17 != null) {
-                  var2 = var17.getName();
-                  if (var2 != null) {
-                     break label35;
-                  }
-               }
-
-               var2 = "";
-            }
-
-            var21.Z5(var3, false, null, var23, "apk", "vod", var15, var2, "", "", (Integer)null);
-            this.T0 = false;
-            this.R0 = true;
-            this.S0 = true;
-         } else {
-            ne.u var10 = new ne.u();
-            ne.u var11 = new ne.u();
-            ne.u var24 = new ne.u();
-            ne.u var22 = new ne.u();
-            ArrayList var9 = new ArrayList();
-            ne.u var7 = new ne.u();
-            var7.a = new ArrayList();
-            this.Q0.clear();
-            Disposable var8 = this.C1;
-            if (var8 != null) {
-               var8.dispose();
-            }
-
-            this.C1 = Observable.create(new m0(var1, var24, var22, this, var9, var11, var10, var20))
-               .compose(u2.f.a())
-               .subscribe(new n0(new n1$i(var7, var22, this, var9, var2)), new o0(n1$j.a), new p0());
-         }
-      }
+      this.downloadController.startPlayOrDownloadFromDialog(var1, var2);
    }
 
    @Override
@@ -4773,10 +4700,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @ye.m(threadMode = ThreadMode.MAIN)
    public final void subTitleDowmloadCompleteMessage(SubtitleDownloadFinishEvent var1) {
-      ne.k.f(var1, "event");
-      if (ne.k.a(this.Z0, var1.getProgramId())) {
-         this.ed();
-      }
+      this.downloadController.onSubtitleDownloadFinish(var1);
    }
 
    @Override
@@ -4811,69 +4735,17 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void w0(int var1) {
-      if (var1 == 0) {
-         String var2 = ((MFInfoBar)this.ua(R$id.mInfoBar)).getProgramTitle();
-         if (rb.a.g(var2)) {
-            ha.c0 var3 = ha.c0.M0.b("vod", var2);
-            androidx.fragment.app.o var4 = this.N8();
-            ne.k.e(var4, "requireFragmentManager()");
-            var3.E9(var4, "FeedbackDialog");
-         }
-      }
+      this.downloadController.onFeedbackSelected(var1);
    }
 
    @Override
    public void w5(int var1) {
-      if (this.G0 != var1) {
-         Dc(this, var1, false, 2, null);
-      }
+      this.downloadController.onEpisodeSelected(var1);
    }
 
    @Override
    public void w6() {
-      String var10;
-      db.w0 var3 = this.P1;
-      boolean var2 = false;
-      boolean var1 = var2;
-      if (var3 != null) {
-         var1 = var2;
-         if (var3.isShowing()) {
-            var1 = true;
-         }
-      }
-
-      if (var1) {
-         var3 = this.P1;
-         if (var3 != null) {
-            var3.dismiss();
-         }
-      }
-
-      xa.x0 var5 = xa.x0.a;
-      if (!var5.z()) {
-         ArrayList var6;
-         String var7;
-         label22: {
-            var6 = new ArrayList();
-            var7 = cc.h0.a.l();
-            AssetData var9 = this.A0;
-            if (var9 != null) {
-               String var4 = var9.getName();
-               var10 = var4;
-               if (var4 != null) {
-                  break label22;
-               }
-            }
-
-            var10 = "";
-         }
-
-         var5.C(null, var6, false, var7, "EC11", "11", var10, "", ((cc.h0.a) null).c.b(), "", "");
-         Context var11 = this.J6();
-         ne.k.c(var11);
-         var5.F(var11);
-         var5.E(this.Q1);
-      }
+      this.downloadController.showDownloadDialog();
    }
 
    public final boolean wd() {
@@ -4957,29 +4829,12 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void x2() {
-      db.w0 var3 = this.P1;
-      boolean var2 = false;
-      boolean var1 = var2;
-      if (var3 != null) {
-         var1 = var2;
-         if (var3.isShowing()) {
-            var1 = true;
-         }
-      }
-
-      if (var1) {
-         var3 = this.P1;
-         if (var3 != null) {
-            var3.dismiss();
-         }
-      }
-
-      xa.x0.a.x(true);
+      this.downloadController.dismissDownloadDialog();
    }
 
    @Override
    public void x4(int var1) {
-      this.Xc(var1);
+      this.downloadController.onQualitySelected(var1);
    }
 
    @Override
