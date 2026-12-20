@@ -40,8 +40,8 @@ if os.path.isdir(bt_root):
         build_tools = os.path.join(bt_root, versions[0])
 if not build_tools:
     sys.exit("build-tools not found under " + bt_root)
-zipalign = os.path.join(build_tools, "zipalign.exe")
-apksigner = os.path.join(build_tools, "apksigner.bat")
+zipalign = os.path.join(build_tools, "zipalign.exe" if os.name == "nt" else "zipalign")
+apksigner = os.path.join(build_tools, "apksigner.bat" if os.name == "nt" else "apksigner")
 
 # Hashes of the dex files that get appended. If a previous run already
 # appended them, drop those entries first so the task is idempotent instead of
