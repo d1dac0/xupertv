@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cleartext is allowed for every host on purpose: IPTV stream, EPG and portal
+    URLs are often plain HTTP and are chosen at runtime by the portal, so their
+    hosts cannot be listed here at build time. Tightening this without the
+    owner's server list would break playback and login. See SECURITY.md.
+-->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true" />
 </network-security-config>
