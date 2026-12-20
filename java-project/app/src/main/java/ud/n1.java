@@ -2496,7 +2496,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
          var3.a = var21;
       }
 
-      StartPlayVODResultDataItem var22 = (StartPlayVODResultDataItem)var3.a;
+      Object var22 = var3.a;
       String var34 = "";
       if (var22 != null) {
          label118: {
@@ -2528,10 +2528,10 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
          var0.a1 = var26;
       }
 
-      var22 = (StartPlayVODResultDataItem)var2.a;
+      StartPlayVODResultDataItem var22Item = (StartPlayVODResultDataItem)var2.a;
       List var28;
-      if (var22 != null) {
-         var28 = var22.getSubtitleList();
+      if (var22Item != null) {
+         var28 = var22Item.getSubtitleList();
       } else {
          var28 = null;
       }
@@ -2548,10 +2548,10 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
       var0.Z0 = var29;
       ((MFInfoBar)var0.ua(R$id.mInfoBar)).setPlayerData(var0.f1 ^ true);
-      var22 = (StartPlayVODResultDataItem)var2.a;
+      var22Item = (StartPlayVODResultDataItem)var2.a;
       List var31;
-      if (var22 != null) {
-         var31 = var22.getTotalMovieList();
+      if (var22Item != null) {
+         var31 = var22Item.getTotalMovieList();
       } else {
          var31 = null;
       }
@@ -2566,10 +2566,10 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
          }
       }
 
-      var22 = (StartPlayVODResultDataItem)var2.a;
+      var22Item = (StartPlayVODResultDataItem)var2.a;
       List var10 = (List)var7;
-      if (var22 != null) {
-         var10 = var22.getTotalMovieList();
+      if (var22Item != null) {
+         var10 = var22Item.getTotalMovieList();
       }
 
       return var10;
