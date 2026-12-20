@@ -266,6 +266,7 @@ public class a {
          try {
             numbers.add(Integer.valueOf(Integer.parseInt(token)));
          } catch (NumberFormatException e) {
+            DiagnosticsLog.append("Update", "Unparseable version token '" + token + "' in '" + version + "': " + Log.getStackTraceString(e));
             numbers.add(Integer.valueOf(0));
          }
       }

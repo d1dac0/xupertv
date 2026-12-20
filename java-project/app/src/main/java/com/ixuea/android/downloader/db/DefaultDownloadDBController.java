@@ -110,6 +110,7 @@ public final class DefaultDownloadDBController implements b {
          }
       } catch (Exception var10) {
          var10.printStackTrace();
+         DiagnosticsLog.append("DownloadDb", "Failed to load download threads for id " + var1 + ": " + Log.getStackTraceString(var10));
       } finally {
          if (var4 != null) {
             var4.close();

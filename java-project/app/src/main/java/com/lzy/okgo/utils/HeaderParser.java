@@ -1,10 +1,12 @@
 package com.lzy.okgo.utils;
 
 import android.text.TextUtils;
+import android.util.Log;
 import com.lzy.okgo.cache.CacheEntity;
 import com.lzy.okgo.cache.CacheMode;
 import com.lzy.okgo.model.HttpHeaders;
 import com.lzy.okgo.request.base.Request;
+import com.module.diagnostics.DiagnosticsLog;
 import java.util.Locale;
 import java.util.StringTokenizer;
 import okhttp3.Headers;
@@ -60,6 +62,7 @@ public class HeaderParser {
                      var12 = Long.parseLong(var14.substring(8));
                   } catch (Exception var16) {
                      OkLogger.printStackTrace(var16);
+                     DiagnosticsLog.append("HttpCache", "Failed to parse max-age from '" + var14 + "': " + Log.getStackTraceString(var16));
                      var4 = var6;
                      continue;
                   }
