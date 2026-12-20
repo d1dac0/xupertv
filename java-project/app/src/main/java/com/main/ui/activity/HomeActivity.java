@@ -62,7 +62,6 @@ import ha.m;
 import ha.n0;
 import ha.p0;
 import ha.v;
-import io.reactivex.Observable;
 import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 import java.text.SimpleDateFormat;
@@ -122,7 +121,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    private final h p0;
    private final HomeActivity$p q0;
    private final HomeActivity$o r0;
-   private final h s0;
+   private final MessageCenterController messageCenter;
    private HomeActivity$h t0;
    public Map u0;
 
@@ -144,7 +143,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       this.p0 = be.i.b(new HomeActivity$d(this));
       this.q0 = new HomeActivity$p(this);
       this.r0 = new HomeActivity$o(this);
-      this.s0 = be.i.b(new HomeActivity$n(this));
+      this.messageCenter = new MessageCenterController(this);
       this.t0 = new HomeActivity$h(this);
    }
 
@@ -208,11 +207,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    }
 
    private final void N6() {
-      this.U6().dismiss();
-      NotificationBar var1 = (NotificationBar)this.t6(R$id.mNotificationBar);
-      if (var1 != null) {
-         var1.n();
-      }
+      this.messageCenter.dismiss();
    }
 
    private final CompositeDisposable mBag = new CompositeDisposable();
@@ -607,11 +602,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    }
 
    private final void s7() {
-      if (!this.U6().isShowing()) {
-         this.U6().A();
-      } else {
-         this.N6();
-      }
+      this.messageCenter.toggle();
    }
 
    private final void t7() {
@@ -772,7 +763,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    }
 
    public final wd.k U6() {
-      return (wd.k)this.s0.getValue();
+      return this.messageCenter.popup();
    }
 
    @Override
@@ -1104,7 +1095,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    @ye.m(threadMode = ThreadMode.MAIN)
    public final void handleMessageUpdateEvent(MsgUnReadSizeUpdateEvent var1) {
       ne.k.f(var1, "event");
-      this.mBag.add(Observable.fromCallable(new a9.a()).compose(u2.f.b()).subscribe(new a9.b(new HomeActivity$f(this)), new a9.c(HomeActivity$g.a)));
+      this.messageCenter.refreshUnread();
    }
 
    @Override
@@ -1541,7 +1532,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    protected void onResume() {
       super.onResume();
       this.requestAudioFocus();
-      ye.c.d().m(new MsgUnReadSizeUpdateEvent());
+      this.messageCenter.postUnreadUpdate();
       if (VERSION.SDK_INT >= 28) {
          jc.a var1 = this.N;
          if (var1 != null) {
