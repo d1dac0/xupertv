@@ -12,8 +12,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -41,6 +43,7 @@ public class DiagnosticsProvider extends ContentProvider {
     private static final int MAX_CRASH_FILES = 10;
 
     private volatile boolean installed;
+    private AnrWatchdog anrWatchdog;
 
     @Override
     public boolean onCreate() {
@@ -55,7 +58,56 @@ public class DiagnosticsProvider extends ContentProvider {
         DiagnosticsLog.append(TAG, "provider created, pid=" + android.os.Process.myPid());
         installCrashHandler(appContext);
         installLifecycleLogging(appContext);
+        if (isMainProcess(appContext)) {
+            anrWatchdog = new AnrWatchdog(appContext);
+            anrWatchdog.start();
+        } else {
+            DiagnosticsLog.append(TAG, "not the main process, ANR watchdog off");
+        }
         return true;
+    }
+
+    /**
+     * The watchdog belongs to the UI process only. The provider is declared
+     * without {@code android:process}, but the check keeps it correct if that
+     * ever changes.
+     */
+    private static boolean isMainProcess(Context context) {
+        String processName = null;
+        if (Build.VERSION.SDK_INT >= 28) {
+            processName = Application.getProcessName();
+        }
+        if (processName == null) {
+            processName = readProcessName();
+        }
+        if (processName == null) {
+            // Cannot tell: the provider is declared in the main process only.
+            return true;
+        }
+        return context.getPackageName().equals(processName);
+    }
+
+    private static String readProcessName() {
+        BufferedReader reader = null;
+        try {
+            reader = new BufferedReader(new FileReader("/proc/self/cmdline"));
+            String line = reader.readLine();
+            if (line == null) {
+                return null;
+            }
+            int nul = line.indexOf('\0');
+            return nul >= 0 ? line.substring(0, nul) : line.trim();
+        } catch (Throwable ignored) {
+            return null;
+        } finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (Throwable ignored) {
+                    // Read-only file, nothing to flush.
+                }
+            }
+        }
     }
 
     private synchronized void installCrashHandler(final Context appContext) {
