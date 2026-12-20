@@ -79,6 +79,7 @@
         <activity android:name="com.module.ui.activity.WebActivity" android:screenOrientation="landscape"/>
         <service android:name="com.module.receiver.ReportService" android:process=":channel"/>
         <provider android:authorities="com.lite.fczx.therouter.TheRouteContentProvider" android:exported="false" android:name="com.therouter.InnerTheRouterContentProvider"/>
+        <provider android:authorities="com.lite.fczx.diagnostics" android:exported="false" android:name="com.module.diagnostics.DiagnosticsProvider"/>
         <service android:exported="false" android:name="com.taobao.accs.ChannelService">
             <intent-filter>
                 <action android:name="com.taobao.accs.intent.action.START_SERVICE"/>

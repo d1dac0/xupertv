@@ -56,7 +56,9 @@ import com.vod.R$id;
 import com.vod.R$layout;
 import com.vod.R$mipmap;
 import com.vod.R$string;
+import com.vod.player.PlayerAdCountdown;
 import com.vod.player.PlayerDownloadController;
+import com.vod.player.PlayerTrackController;
 import com.vod.ui.activity.VodDetailsActivity;
 import com.zhy.autolayout.AutoFrameLayout;
 import com.zhy.autolayout.AutoFrameLayout;
@@ -153,6 +155,8 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    private Progress y1;
    private boolean z0;
    private ed.d z1;
+   private final PlayerAdCountdown adCountdown;
+   private final PlayerTrackController trackController;
    private final PlayerDownloadController downloadController;
 
    public n1() {
@@ -187,6 +191,124 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
       this.L1 = be.i.b(n1$g.a);
       this.O1 = new n1$f(this);
       this.Q1 = new n1$e(this);
+      this.adCountdown = new PlayerAdCountdown(this);
+      this.trackController = new PlayerTrackController(new PlayerTrackController.Host() {
+         @Override
+         public Context context() {
+            return n1.this.J6();
+         }
+
+         @Override
+         public Context requireContext() {
+            return n1.this.M8();
+         }
+
+         @Override
+         public TextView subtitleTextView() {
+            return (TextView)n1.this.ua(R$id.mTvSubtitle);
+         }
+
+         @Override
+         public ed.d videoView() {
+            return n1.this.z1;
+         }
+
+         @Override
+         public bb.g subtitleRenderer() {
+            return n1.this.Yb();
+         }
+
+         @Override
+         public bc.l2 downloadHelper() {
+            return n1.this.Xb();
+         }
+
+         @Override
+         public DefinitionBean selectedDefinition() {
+            return n1.this.Wb();
+         }
+
+         @Override
+         public AssetData assetData() {
+            return n1.this.A0;
+         }
+
+         @Override
+         public String contentId() {
+            return n1.this.a1;
+         }
+
+         @Override
+         public List subtitleList() {
+            return n1.this.m1;
+         }
+
+         @Override
+         public Album album() {
+            return n1.this.H1;
+         }
+
+         @Override
+         public void setAlbum(Album var1) {
+            n1.this.H1 = var1;
+         }
+
+         @Override
+         public int subtitleIndex() {
+            return n1.this.n1;
+         }
+
+         @Override
+         public void setSubtitleIndex(int var1) {
+            n1.this.n1 = var1;
+         }
+
+         @Override
+         public boolean subtitleEnabled() {
+            return n1.this.o1;
+         }
+
+         @Override
+         public void setSubtitleEnabled(boolean var1) {
+            n1.this.o1 = var1;
+         }
+
+         @Override
+         public String subtitleLanguage() {
+            return n1.this.r1;
+         }
+
+         @Override
+         public void setSubtitleLanguage(String var1) {
+            n1.this.r1 = var1;
+         }
+
+         @Override
+         public String realAudioLanguage() {
+            return n1.this.I1;
+         }
+
+         @Override
+         public void setRealAudioLanguage(String var1) {
+            n1.this.I1 = var1;
+         }
+
+         @Override
+         public void setSelectedAudioLanguage(String var1) {
+            n1.this.s1 = var1;
+         }
+
+         @Override
+         public boolean isActivityUsable() {
+            androidx.fragment.app.e var1 = n1.this.C6();
+            return var1 != null && !var1.isFinishing();
+         }
+
+         @Override
+         public void postSelectSubtitleItem(SubTitleItemData var1) {
+            n1.this.Yb().o(0L, new g1(n1.this, var1));
+         }
+      });
       this.downloadController = new PlayerDownloadController(new PlayerDownloadController.Host() {
          @Override
          public Context context() {
@@ -438,59 +560,11 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final void Bd(List var1, String var2) {
-      if (var1 != null && var1.size() > 0) {
-         oa.n.f.a(0);
-         String var7 = (String)xa.i1.b.d().f("key_setting_subtitle", i2.a.a.a().m());
-         Iterator var8 = var1.iterator();
-
-         SubTitleItemData var4;
-         while (true) {
-            boolean var3 = var8.hasNext();
-            var4 = null;
-            if (!var3) {
-               break;
-            }
-
-            SubTitleItemData var5 = (SubTitleItemData)var8.next();
-            String var6 = var5.getLanguage();
-            String var9 = var6;
-            if (var6 == null) {
-               var9 = "";
-            }
-
-            if (KtUtil.contains(var7, var9, false)) {
-               var4 = var5;
-               break;
-            }
-         }
-
-         if (var4 != null) {
-            var1.remove(var4);
-            var1.add(0, var4);
-         }
-
-         bc.l2 var10 = this.Xb();
-         Context var11 = this.M8();
-         ne.k.e(var11, "requireContext()");
-         var10.i(var11, var2, var1, be.t.a(Boolean.FALSE, ""));
-      }
+      this.trackController.orderSubtitleList(var1, var2);
    }
 
    private final void Cd(StartPlayVODResultData var1, int var2) {
-      Disposable var3 = this.M1;
-      if (var3 != null) {
-         ne.k.c(var3);
-         if (!var3.isDisposed()) {
-            var3 = this.M1;
-            if (var3 != null) {
-               var3.dispose();
-            }
-         }
-      }
-
-      Observable var5 = Observable.intervalRange(0L, 45L, 0L, 2L, TimeUnit.SECONDS).filter(new t0(n1$b0.a));
-      ne.k.e(var5, "intervalRange(0, 45, 0, …bFinish\n                }");
-      rb.a.a(var5, this.N3()).compose(u2.f.a()).subscribe(new n1$c0(this, var1, var2));
+      this.adCountdown.start(var1, var2, n1$b0.a);
    }
 
    private static final boolean Dd(me.l var0, Object var1) {
@@ -2240,55 +2314,24 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final void ed() {
-      if (this.J6() != null) {
-         androidx.fragment.app.e var2 = this.C6();
-         boolean var1;
-         if (var2 != null) {
-            var1 = var2.isFinishing();
-         } else {
-            var1 = true;
-         }
-
-         if (!var1) {
-            ((TextView)this.ua(R$id.mTvSubtitle)).setText("");
-            this.Yb().q();
-            if (!this.o1) {
-               return;
-            }
-
-            List var3 = this.m1;
-            if (var3 != null) {
-               SubTitleItemData var4 = (SubTitleItemData)ce.j.t(var3, this.n1);
-               if (var4 != null) {
-                  this.Yb().o(0L, new g1(this, var4));
-               }
-            }
-         }
-      }
+      this.trackController.applySubtitleSelection();
    }
 
    private final void fc(DefinitionBean var1) {
-      AudioInfoUtil var4 = AudioInfoUtil.INSTANCE;
-      RecordAudioInfoBean var3 = var4.getAduioRecord(this.a1);
       SourceBean var2 = var1.getSourceList().get(var1.getSelectSourceIndex());
       var2 = var1.getSelectSource();
-      if (var3 != null
-         && var3.getSourceIndex() < var1.getSourceList().size()
-         && var3.getAudioIndex() < var1.getSourceList().get(var3.getSourceIndex()).getAudioInfoList().size()
-         && ne.k.a(var3.getAudio(), var1.getSourceList().get(var3.getSourceIndex()).getAudioInfoList().get(var3.getAudioIndex()).getLanguage())) {
-         var1.setSelectSourceIndex(var3.getSourceIndex());
-         var1.getSelectSource().setSelectAudio(var3.getAudioIndex());
-         var4.putRealAudioMap(this.a1, var3.getAudio());
+      if (this.trackController.applySavedAudioRecord(var1)) {
+         return;
+      }
+
+      StringBuilder var6 = new StringBuilder();
+      var6.append("mSubAndAudioAlbum:");
+      var6.append(this.H1);
+      h2.b.b("selectAudio", var6.toString());
+      if (this.H1 == null) {
+         Observable.create(new q0(this)).compose(u2.f.b()).subscribe(new r0(new n1$c(this, var2, var1)), new io.reactivex.functions.Consumer() { public void accept(Object x) { Q9(n1$d.a, x); } });
       } else {
-         StringBuilder var6 = new StringBuilder();
-         var6.append("mSubAndAudioAlbum:");
-         var6.append(this.H1);
-         h2.b.b("selectAudio", var6.toString());
-         if (this.H1 == null) {
-            Observable.create(new q0(this)).compose(u2.f.b()).subscribe(new r0(new n1$c(this, var2, var1)), new io.reactivex.functions.Consumer() { public void accept(Object x) { Q9(n1$d.a, x); } });
-         } else {
-            this.cc(var2.getAudioTag(), var1);
-         }
+         this.cc(var2.getAudioTag(), var1);
       }
    }
 
@@ -3465,29 +3508,10 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    public final void Md(List var1, String var2) {
       ne.k.f(var2, "programId");
-      boolean var3 = true;
       this.R0 = true;
       this.m1 = var1;
-      if (var1 != null && var1.isEmpty() ^ true) {
-         StringBuilder var4 = new StringBuilder();
-         var4.append("mSubAndAudioAlbum:");
-         var4.append(this.H1);
-         var4.append('；');
-         if (this.H1 != null) {
-            var3 = false;
-         }
-
-         var4.append(var3);
-         h2.b.b("selectSubtitle", var4.toString());
-         if (this.H1 == null) {
-            h2.b.b("selectSubtitle", "mSubAndAudioAlbum ==null");
-            Observable.create(new u0(this, var2, var1)).compose(u2.f.b()).subscribe(new w0(n1$f0.a), new x0(n1$g0.a));
-         } else {
-            this.dc(var1);
-         }
-      } else {
-         this.n1 = -1;
-         this.o1 = false;
+      if (this.trackController.prepareSubtitleTracks(var1)) {
+         Observable.create(new u0(this, var2, var1)).compose(u2.f.b()).subscribe(new w0(n1$f0.a), new x0(n1$g0.a));
       }
    }
 
@@ -3712,11 +3736,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
       }
       this.k1 = null;
 
-      var3 = this.M1;
-      if (var3 != null && !var3.isDisposed()) {
-         var3.dispose();
-      }
-      this.M1 = null;
+      this.adCountdown.dispose();
 
       var3 = this.C1;
       if (var3 != null && !var3.isDisposed()) {
@@ -4025,33 +4045,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public uc.d Y5(List var1) {
-      ne.k.f(var1, "audioTrackList");
-      DefinitionBean var4 = this.Wb();
-      ed.d var3 = null;
-      if (var4 != null && var1.isEmpty() ^ true) {
-         AudioInfoBean var5 = var4.getSelectSource().getSelectAduio();
-         String var6;
-         if (var5 != null) {
-            var6 = var5.getLanguage();
-         } else {
-            var6 = null;
-         }
-
-         if (rb.a.g(var6)) {
-            int var2 = var4.getSelectSource().getSelectAudio();
-            ed.d var7 = this.z1;
-            if (var7 == null) {
-               ne.k.r("mVideoView");
-            } else {
-               var3 = var7;
-            }
-
-            ne.k.c(var6);
-            return var3.p(var6, var2);
-         }
-      }
-
-      return null;
+      return this.trackController.applyAudioTrack(var1);
    }
 
    public final void Yc(Album var1) {
@@ -4178,229 +4172,11 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    public final void cc(String var1, DefinitionBean var2) {
-      ne.k.f(var1, "audioTag");
-      ne.k.f(var2, "definitionBean");
-      SourceBean var8 = var2.getSelectSource();
-      Album var6 = this.H1;
-      String var15;
-      if (var6 != null) {
-         var15 = var6.getRealAudio();
-      } else {
-         var15 = null;
-      }
-
-      this.I1 = var15;
-      if (var15 != null && rb.a.g(var15)) {
-         AudioInfoUtil var16 = AudioInfoUtil.INSTANCE;
-         String var9 = this.a1;
-         String var7 = this.I1;
-         ne.k.c(var7);
-         var16.putRealAudioMap(var9, var7);
-      }
-
-      label81: {
-         String var17 = this.I1;
-         int var4 = 0;
-         int var3 = 0;
-         if (var17 != null && rb.a.g(var17)) {
-            String var18 = this.I1;
-            ne.k.c(var18);
-            if (KtUtil.contains(var1, var18, false)) {
-               var4 = var8.getAudioInfoList().size();
-
-               while (true) {
-                  if (var3 >= var4) {
-                     break label81;
-                  }
-
-                  if (ne.k.a(var8.getAudioInfoList().get(var3).getLanguage(), this.I1)) {
-                     var2.getSelectSource().setSelectAudio(var3);
-                     AudioInfoUtil.INSTANCE.putAduioRecord(this.a1, var2);
-                     break label81;
-                  }
-
-                  var3++;
-               }
-            }
-         }
-
-         ArrayList var20 = new ArrayList();
-         String var19 = (String)xa.i1.b.d().f("key_setting_play_audio", i2.a.a.a().m());
-         var20.add(0, var19);
-         if (var19.equals("pt")) {
-            var20.add("por");
-         } else if (var19.equals("es")) {
-            var20.add("spa");
-         } else if (var19.equals("en")) {
-            var20.add("eng");
-         }
-
-         for (String var21 : (List<String>) var20) {
-            ne.k.e(var21, "item");
-            if (KtUtil.contains(var1, var21, false)) {
-               var19 = var21;
-            }
-         }
-
-         if (!TextUtils.isEmpty(var19)) {
-            int var5 = var8.getAudioInfoList().size();
-
-            for (int var13 = var4; var13 < var5; var13++) {
-               if (ne.k.a(var8.getAudioInfoList().get(var13).getLanguage(), var19)) {
-                  var2.getSelectSource().setSelectAudio(var13);
-                  break;
-               }
-            }
-         }
-      }
-
-      label50: {
-         AudioInfoBean var10 = var2.getSelectSource().getSelectAduio();
-         if (var10 != null) {
-            String var12 = var10.getLanguage();
-            var1 = var12;
-            if (var12 != null) {
-               break label50;
-            }
-         }
-
-         var1 = "";
-      }
-
-      this.s1 = var1;
+      this.trackController.selectAudioTrack(var1, var2);
    }
 
    public final void dc(List var1) {
-      String var19;
-      ne.k.f(var1, "list");
-      ArrayList var10 = new ArrayList();
-      ArrayList var9 = new ArrayList();
-      AudioInfoUtil var11 = AudioInfoUtil.INSTANCE;
-      Boolean var8 = var11.getSelectSwitch(this.a1);
-      String var6 = null;
-      Album var7 = null;
-      Boolean var5 = var8;
-      if (var8 == null) {
-         Album var16 = this.H1;
-         String var17;
-         if (var16 != null) {
-            var17 = var16.getSubLanguageSwitch();
-         } else {
-            var17 = null;
-         }
-
-         if (var17 != null && !ne.k.a(var17, "null") && rb.a.g(var17)) {
-            var5 = var17.equals("true");
-            var11.putSubtitleSwitch(this.a1, var5);
-         } else {
-            var5 = (Boolean)xa.i1.b.d().f("key_setting_subtitle_switch", var11.getSUBTITLE_SWITCH());
-         }
-      }
-
-      label105: {
-         this.o1 = var5;
-         AssetData var18 = this.A0;
-         if (var18 != null) {
-            String var26 = var18.getContentId();
-            var19 = var26;
-            if (var26 != null) {
-               break label105;
-            }
-         }
-
-         var19 = "";
-      }
-
-      RecordSubtitleInfoBean var27 = var11.getSelectSubtitle(var19);
-      if (var27 != null && !TextUtils.isEmpty(var27.getSubTitleLanguage())) {
-         this.n1 = var27.getSubtitleIndex();
-         this.r1 = var27.getSubTitleLanguage();
-         if (var27.getSubtitleIndex() != -1) {
-            SubTitleItemData var23 = (SubTitleItemData)ce.j.t(var1, var27.getSubtitleIndex());
-            String var22 = null;
-            if (var23 != null) {
-               var22 = var23.getLanguage();
-            }
-
-            if (!ne.k.a(var22, var27.getSubTitleLanguage())) {
-               int var15 = var1.size();
-
-               for (int var14 = 0; var14 < var15; var14++) {
-                  if (var27.getSubTitleLanguage().equals(((SubTitleItemData)var1.get(var14)).getLanguage())) {
-                     if (var27.getSubtitleIndex() == var14) {
-                        var10.add(var14);
-                        this.n1 = var14;
-                     }
-
-                     var9.add(var14);
-                  }
-               }
-
-               if (var10.isEmpty()) {
-                  if (rb.a.h(var9)) {
-                     Object var13 = var9.get(0);
-                     ne.k.e(var13, "sameLanguage[0]");
-                     this.n1 = ((Number)var13).intValue();
-                  } else {
-                     this.n1 = 0;
-                  }
-               }
-            }
-         }
-      } else {
-         Album var20 = this.H1;
-         String var21;
-         if (var20 != null) {
-            var21 = var20.getSubLanguage();
-         } else {
-            var21 = null;
-         }
-
-         var7 = this.H1;
-         int var2;
-         if (var7 != null) {
-            var2 = var7.getSubIndex();
-         } else {
-            var2 = 0;
-         }
-
-         if (var21 != null && !TextUtils.isEmpty(var21)) {
-            this.n1 = var2;
-            this.r1 = var21;
-            var11.putSelectSubtitle(this.a1, var2, var21);
-            SubTitleItemData var25 = (SubTitleItemData)ce.j.t(var1, var2);
-            if (var25 != null) {
-               var6 = var25.getLanguage();
-            }
-
-            if (!ne.k.a(var6, var21)) {
-               int var4 = var1.size();
-
-               for (int var3 = 0; var3 < var4; var3++) {
-                  if (var21.equals(((SubTitleItemData)var1.get(var3)).getLanguage())) {
-                     if (var2 == var3) {
-                        var10.add(var3);
-                        this.n1 = var3;
-                     }
-
-                     var9.add(var3);
-                  }
-               }
-
-               if (var10.isEmpty()) {
-                  if (rb.a.h(var9)) {
-                     Object var12 = var9.get(0);
-                     ne.k.e(var12, "sameLanguage[0]");
-                     this.n1 = ((Number)var12).intValue();
-                  } else {
-                     this.n1 = 0;
-                  }
-               }
-            }
-         } else {
-            this.n1 = 0;
-         }
-      }
+      this.trackController.selectSubtitleTrack(var1);
    }
 
    @Override
@@ -4732,49 +4508,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    public final void od() {
-      String var2;
-      AudioInfoUtil var4;
-      String var5;
-      label26: {
-         var4 = AudioInfoUtil.INSTANCE;
-         AssetData var1 = this.A0;
-         var2 = "";
-         if (var1 != null) {
-            String var3 = var1.getContentId();
-            var5 = var3;
-            if (var3 != null) {
-               break label26;
-            }
-         }
-
-         var5 = "";
-      }
-
-      if (ne.k.a(var4.getSelectSwitch(var5), Boolean.TRUE)) {
-         ((TextView)this.ua(R$id.mTvSubtitle)).setVisibility(0);
-         this.ed();
-      } else {
-         xa.m1 var7 = xa.m1.a;
-         DefinitionBean var8 = this.Wb();
-         var5 = var2;
-         if (var8 != null) {
-            SourceBean var9 = var8.getSelectSource();
-            var5 = var2;
-            if (var9 != null) {
-               AudioInfoBean var10 = var9.getSelectAduio();
-               var5 = var2;
-               if (var10 != null) {
-                  var5 = var10.getTransLanguage();
-                  if (var5 == null) {
-                     var5 = var2;
-                  }
-               }
-            }
-         }
-
-         var7.u(false, var5);
-         ((TextView)this.ua(R$id.mTvSubtitle)).setVisibility(8);
-      }
+      this.trackController.refreshSubtitleOverlay();
    }
 
    public boolean onKeyDown(int var1, KeyEvent var2) {
@@ -5394,7 +5128,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    static void hb(ud.n1 p0, io.reactivex.disposables.Disposable p1) {
-      p0.M1 = p1;
+      p0.adCountdown.onSubscribe(p1);
    }
 
    static java.util.HashMap ia(me.l p0, java.lang.Object p1) {
@@ -5522,7 +5256,11 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    static io.reactivex.disposables.Disposable ya(ud.n1 p0) {
-      return p0.M1;
+      return p0.adCountdown.subscription();
+   }
+
+   static com.vod.player.PlayerAdCountdown adCountdown(ud.n1 p0) {
+      return p0.adCountdown;
    }
 
    static void yb(ud.n1 p0, boolean p1) {
