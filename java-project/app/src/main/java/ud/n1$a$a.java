@@ -16,17 +16,7 @@ final class n1$a$a extends ne.l implements me.l {
    }
 
    public final void a(boolean var1) {
-      n1 var3 = this.a;
-      int var2 = 0;
-      n1.wb(var3, false);
-      var3 = this.a;
-      if (var1) {
-         var2 = this.b.getRecordTime();
-      }
-
-      n1.sb(var3, var2);
-      this.c.setStart(n1.Oa(this.a));
-      n1.eb(this.a, this.c);
+      n1.progressController(this.a).onResumeDecision(var1, this.b, this.c);
    }
 
    public Object f(Object var1) {

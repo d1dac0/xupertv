@@ -14,17 +14,10 @@ final class n1$a extends ne.l implements me.l {
    }
 
    public final void a(Link var1) {
-      if (this.a.J6() != null && !this.a.t7()) {
-         if (var1 != null && var1.getRecordTime() > 0) {
-            xa.b1 var2 = xa.b1.a;
-            androidx.fragment.app.o var3 = this.a.N8();
-            ne.k.e(var3, "requireFragmentManager()");
-            var2.f(var3, var1.getRecordTime(), new n1$a$a(this.a, var1, this.b));
-         } else {
-            n1.sb(this.a, 0);
-            this.b.setStart(n1.Oa(this.a));
-            n1.eb(this.a, this.b);
-         }
+      if (var1 != null && var1.getRecordTime() > 0) {
+         n1.progressController(this.a).showResumeDialog(var1.getRecordTime(), new n1$a$a(this.a, var1, this.b));
+      } else {
+         n1.progressController(this.a).startFromBeginning(this.b);
       }
    }
 
