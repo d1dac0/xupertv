@@ -1502,9 +1502,45 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       this.E = false;
    }
 
+   private android.media.AudioManager mAudioManager;
+   private android.media.AudioManager.OnAudioFocusChangeListener mAudioFocusListener;
+   private boolean mHasAudioFocus;
+
+   private final void requestAudioFocus() {
+      if (this.mHasAudioFocus) {
+         return;
+      }
+      if (this.mAudioManager == null) {
+         this.mAudioManager = (android.media.AudioManager)this.getSystemService("audio");
+      }
+      if (this.mAudioFocusListener == null) {
+         this.mAudioFocusListener = new android.media.AudioManager.OnAudioFocusChangeListener() {
+            @Override
+            public void onAudioFocusChange(int var1) {
+               if (var1 == android.media.AudioManager.AUDIOFOCUS_LOSS) {
+                  HomeActivity.this.mHasAudioFocus = false;
+                  // Existing live-player subscriber: stops the stream.
+                  ye.c.d().m(new com.module.event.StopLiveStreamEvent());
+               }
+            }
+         };
+      }
+      if (this.mAudioManager != null) {
+         this.mHasAudioFocus = this.mAudioManager.requestAudioFocus(this.mAudioFocusListener, android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.AUDIOFOCUS_GAIN) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+      }
+   }
+
+   private final void abandonAudioFocus() {
+      if (this.mAudioManager != null && this.mAudioFocusListener != null && this.mHasAudioFocus) {
+         this.mAudioManager.abandonAudioFocus(this.mAudioFocusListener);
+      }
+      this.mHasAudioFocus = false;
+   }
+
    @Override
    protected void onResume() {
       super.onResume();
+      this.requestAudioFocus();
       ye.c.d().m(new MsgUnReadSizeUpdateEvent());
       if (VERSION.SDK_INT >= 28) {
          jc.a var1 = this.N;
@@ -1515,6 +1551,12 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
       this.n7();
       c8.c0.a.t(this);
+   }
+
+   @Override
+   protected void onPause() {
+      this.abandonAudioFocus();
+      super.onPause();
    }
 
    @Override

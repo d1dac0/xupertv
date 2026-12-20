@@ -3345,6 +3345,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    public final void Jd() {
+      this.abandonAudioFocus();
       Object var2 = null;
       Qc(this, false, 1, null);
       ed.d var3 = this.z1;
@@ -3442,6 +3443,40 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
          this.n1 = -1;
          this.o1 = false;
       }
+   }
+
+   private android.media.AudioManager mAudioManager;
+   private android.media.AudioManager.OnAudioFocusChangeListener mAudioFocusListener;
+   private boolean mHasAudioFocus;
+
+   private final void requestAudioFocus() {
+      if (this.mHasAudioFocus) {
+         return;
+      }
+      if (this.mAudioManager == null) {
+         this.mAudioManager = (android.media.AudioManager)this.M8().getSystemService("audio");
+      }
+      if (this.mAudioFocusListener == null) {
+         this.mAudioFocusListener = new android.media.AudioManager.OnAudioFocusChangeListener() {
+            @Override
+            public void onAudioFocusChange(int var1) {
+               if (var1 == android.media.AudioManager.AUDIOFOCUS_LOSS) {
+                  n1.this.mHasAudioFocus = false;
+                  n1.this.Jd();
+               }
+            }
+         };
+      }
+      if (this.mAudioManager != null) {
+         this.mHasAudioFocus = this.mAudioManager.requestAudioFocus(this.mAudioFocusListener, android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.AUDIOFOCUS_GAIN) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+      }
+   }
+
+   private final void abandonAudioFocus() {
+      if (this.mAudioManager != null && this.mAudioFocusListener != null && this.mHasAudioFocus) {
+         this.mAudioManager.abandonAudioFocus(this.mAudioFocusListener);
+      }
+      this.mHasAudioFocus = false;
    }
 
    public final void Nc() {
@@ -3857,6 +3892,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
 
    @Override
    public void Y1(StartPlayVODResultData var1, int var2) {
+      this.requestAudioFocus();
       com.module.basemvp.a var20;
       String var23;
       String var10;
