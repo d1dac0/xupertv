@@ -11,8 +11,8 @@ android {
         applicationId 'com.lite.fczx'
         minSdk 19
         targetSdk 33
-        versionCode 43405
-        versionName '4.34.5'
+        versionCode 43406
+        versionName '4.34.6'
         multiDexEnabled true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         vectorDrawables {
