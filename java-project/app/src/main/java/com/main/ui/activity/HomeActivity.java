@@ -124,6 +124,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    private final HomeActivity$o r0;
    private final MessageCenterController messageCenter;
    private HomeActivity$h t0;
+   private final HomeAdController adController = new HomeAdController(this);
    public Map u0;
 
    public HomeActivity() {
@@ -381,7 +382,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
       r1.a(var9);
       u2.e.c("i");
       ((ViewPager2)this.t6(var1)).setCurrentItem(0);
-      ((AdvertiseLayout)this.t6(R$id.adLayout)).setColumnUrl(xa.l.a.b(((TabBean)this.V6().get(0)).getTitleStr(), this.S4()));
+      this.adController.setColumnUrl(((TabBean)this.V6().get(0)).getTitleStr());
       ((ViewPager2)this.t6(var1)).registerOnPageChangeCallback(this.r0);
       ((VerticalGridView)this.t6(R$id.mGridTab)).post(new a9.d(this));
    }
@@ -749,18 +750,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public void U() {
-      int var1 = R$id.adLayout;
-      if ((AdvertiseLayout)this.t6(var1) != null) {
-         TextView var2 = new TextView(this);
-         var2.setTextColor(this.getResources().getColor(R$color.color_main));
-         var2.setTextSize(0, zd.b.g(30));
-         com.zhy.autolayout.AutoFrameLayout.a var3 = new com.zhy.autolayout.AutoFrameLayout.a(-2, -2);
-         var3.gravity = 85;
-         var3.rightMargin = zd.b.j(60);
-         var3.bottomMargin = zd.b.j(60);
-         ((AdvertiseLayout)this.t6(var1)).setTag(var2);
-         ((AdvertiseLayout)this.t6(var1)).addView(var2, var3);
-      }
+      this.adController.showDownloadProgress();
    }
 
    public final wd.k U6() {
@@ -769,10 +759,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public void W1(AdInfo var1) {
-      ne.k.f(var1, "adInfo");
-      if (!this.l0 || !s1.l1.b()) {
-         new k.a(this.S4()).a(com.main.R$layout.dialog_ad_festival, null, new HomeActivity$y(this, var1));
-      }
+      this.adController.showFestivalAd(var1, this.l0);
    }
 
    public p W6() {
@@ -781,9 +768,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @ye.m
    public final void adLoadCompleteMessage(AdLoadCompleteEvent var1) {
-      ne.k.f(var1, "event");
-      ((AdvertiseLayout)this.t6(R$id.adLayout)).c();
-      ((p)this.r5()).f6();
+      this.adController.onAdLoadComplete(var1);
    }
 
    @Override
@@ -1018,38 +1003,12 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public void f1(long var1, long var3) {
-      AdvertiseLayout var6 = (AdvertiseLayout)this.t6(R$id.adLayout);
-      TextView var5 = null;
-      Object var9;
-      if (var6 != null) {
-         var9 = var6.getTag();
-      } else {
-         var9 = null;
-      }
-
-      if (var9 instanceof TextView) {
-         var5 = (TextView)var9;
-      }
-
-      var1 = 100 * var1 / var3;
-      String var7 = this.S4().getString(com.mobile.autoupdate.R$string.download_ing_notify);
-      ne.k.e(var7, "context.getString(com.mo…ring.download_ing_notify)");
-      ne.x var10 = ne.x.a;
-      String var11 = String.format("%s%d%%", Arrays.copyOf(new Object[]{var7, var1}, 2));
-      ne.k.e(var11, "format(format, *args)");
-      if (var5 != null) {
-         var5.setText(Html.fromHtml(var11));
-      }
+      this.adController.updateDownloadProgress(var1, var3);
    }
 
    @Override
    public void f3(AdInfo var1) {
-      ne.k.f(var1, "adInfo");
-      if (!this.l0 || !s1.l1.b()) {
-         ha.b var2 = new ha.b(this.S4());
-         var2.c(var1);
-         var2.show();
-      }
+      this.adController.showAd(var1, this.l0);
    }
 
    @Override
@@ -1421,35 +1380,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public void onSuccess() {
-      int var1 = R$id.adLayout;
-      AdvertiseLayout var2 = (AdvertiseLayout)this.t6(var1);
-      Object var4;
-      if (var2 != null) {
-         var4 = var2.getTag();
-      } else {
-         var4 = null;
-      }
-
-      TextView var5;
-      if (var4 instanceof TextView) {
-         var5 = (TextView)var4;
-      } else {
-         var5 = null;
-      }
-
-      if (var5 != null) {
-         AdvertiseLayout var3 = (AdvertiseLayout)this.t6(var1);
-         if (var3 != null) {
-            var3.removeView(var5);
-         }
-      }
-
-      AdvertiseLayout var6 = (AdvertiseLayout)this.t6(var1);
-      if (var6 != null) {
-         var6.setTag(null);
-      }
-
-      u9.c.b(this.S4(), u9.c.d(this.S4(), y9.d.d.b()), this.E);
+      this.adController.onDownloadSuccess(this.E);
    }
 
    @ye.m(threadMode = ThreadMode.MAIN)
@@ -1538,33 +1469,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public void u0(Exception var1) {
-      int var2 = R$id.adLayout;
-      AdvertiseLayout var4 = (AdvertiseLayout)this.t6(var2);
-      Object var5;
-      if (var4 != null) {
-         var5 = var4.getTag();
-      } else {
-         var5 = null;
-      }
-
-      TextView var6;
-      if (var5 instanceof TextView) {
-         var6 = (TextView)var5;
-      } else {
-         var6 = null;
-      }
-
-      if (var6 != null) {
-         AdvertiseLayout var3 = (AdvertiseLayout)this.t6(var2);
-         if (var3 != null) {
-            var3.removeView(var6);
-         }
-      }
-
-      AdvertiseLayout var7 = (AdvertiseLayout)this.t6(var2);
-      if (var7 != null) {
-         var7.setTag(null);
-      }
+      this.adController.onDownloadError(var1);
    }
 
    @ye.m
