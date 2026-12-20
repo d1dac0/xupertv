@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java-project
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.1.0'
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # The keystore is only written when the secrets exist. Without them the
+      # build still runs and produces debug-signed APKs, but nothing is
+      # published.
+      - name: Configure signing
+        id: signing
+        env:
+          XTV_KEYSTORE_BASE64: ${{ secrets.XTV_KEYSTORE_BASE64 }}
+          XTV_KEYSTORE_PASSWORD: ${{ secrets.XTV_KEYSTORE_PASSWORD }}
+          XTV_KEY_ALIAS: ${{ secrets.XTV_KEY_ALIAS }}
+          XTV_KEY_PASSWORD: ${{ secrets.XTV_KEY_PASSWORD }}
+        run: |
+          if [ -z "$XTV_KEYSTORE_BASE64" ]; then
+            echo "Release keystore secrets are not configured: building debug-signed APKs, no release will be published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$XTV_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/xupertv-release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/xupertv-release.jks"
+            echo "storePassword=$XTV_KEYSTORE_PASSWORD"
+            echo "keyAlias=$XTV_KEY_ALIAS"
+            echo "keyPassword=${XTV_KEY_PASSWORD:-$XTV_KEYSTORE_PASSWORD}"
+          } > keystore.properties
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build hybrid APKs
+        run: gradle :app:hybridDebug
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: xupertv-apks-${{ github.ref_name }}
+          path: java-project/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish GitHub release
+        if: steps.signing.outputs.signed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          files: java-project/app/build/outputs/apk/debug/*.apk
+          generate_release_notes: true
+
+      - name: Mark non-release build
+        if: steps.signing.outputs.signed != 'true'
+        run: |
+          echo "### Non-release build" >> "$GITHUB_STEP_SUMMARY"
+          echo "Signing secrets were absent, so the APKs are debug-signed and no GitHub release was published." >> "$GITHUB_STEP_SUMMARY"

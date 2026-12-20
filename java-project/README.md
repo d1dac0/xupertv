@@ -39,6 +39,33 @@ adb install -r app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
 adb shell am start -n com.lite.fczx/com.interactive.brasiliptv.ui.activity.WelcomeActivity
 ```
 
+## Release (CI)
+
+`.github/workflows/release.yml` builds and publishes a release when a tag
+matching `v*` is pushed. Required repository secrets
+(Settings > Secrets and variables > Actions):
+
+| Secret | Contents |
+| --- | --- |
+| `XTV_KEYSTORE_BASE64` | Release keystore, base64-encoded: `base64 -w0 xupertv-release.jks` |
+| `XTV_KEYSTORE_PASSWORD` | Keystore password |
+| `XTV_KEY_ALIAS` | Key alias |
+| `XTV_KEY_PASSWORD` | Key password (falls back to the keystore password when empty) |
+
+The workflow decodes the keystore, writes `keystore.properties` (git-ignored),
+runs `gradle :app:hybridDebug` and attaches the APKs to the GitHub release. If
+`XTV_KEYSTORE_BASE64` is not set, it still builds and uploads debug-signed APKs
+as artifacts, but publishes no release.
+
+Release steps:
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle` and commit to `main`.
+2. Tag and push it: `git tag v4.34.5 && git push origin v4.34.5`.
+3. Wait for the `Release` workflow and check the GitHub release.
+
+Back up `xupertv-release.jks` and its passwords offline: losing them blocks all
+future updates, because Android only installs an update signed with the same key.
+
 ## How it works
 
 The APK is rebuilt from the original resources, manifest, assets and native
