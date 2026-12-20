@@ -1,5 +1,6 @@
 package ud;
 
+import com.module.diagnostics.PlaybackErrorReporter;
 import com.request.result.StartPlayVODResultData;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -32,6 +33,7 @@ public final class n1$c0 implements Observer {
    @Override
    public void onError(Throwable var1) {
       ne.k.f(var1, "e");
+      PlaybackErrorReporter.record("vod-ad-countdown", -1, -1, String.valueOf(var1), null);
    }
 
    @Override

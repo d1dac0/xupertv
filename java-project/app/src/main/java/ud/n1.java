@@ -29,6 +29,7 @@ import com.module.bean.VodQualityBean;
 import com.module.event.AutoPlayNextEpisodeEvent;
 import com.module.event.AwakenVoiceAssistEvent;
 import com.module.event.StopVodPlayEvent;
+import com.module.diagnostics.PlaybackErrorReporter;
 import com.module.playsetting.view.PlaySettingView;
 import com.module.view.MFInfoBar;
 import com.module.view.MFInfoBar$b;
@@ -3882,6 +3883,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    @Override
    public void V(String var1, int var2) {
       ne.k.f(var1, "errCode");
+      PlaybackErrorReporter.record("vod-player", var2, -1, var1, null);
       if (!this.b1) {
          this.W3();
          ((MFInfoBar)this.ua(R$id.mInfoBar)).setStatus(-1);

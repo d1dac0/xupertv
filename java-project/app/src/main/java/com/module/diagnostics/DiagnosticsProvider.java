@@ -56,6 +56,7 @@ public class DiagnosticsProvider extends ContentProvider {
             appContext = context;
         }
         DiagnosticsLog.append(TAG, "provider created, pid=" + android.os.Process.myPid());
+        PlaybackErrorReporter.initialize(appContext);
         installCrashHandler(appContext);
         installLifecycleLogging(appContext);
         if (isMainProcess(appContext)) {
