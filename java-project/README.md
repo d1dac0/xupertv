@@ -49,14 +49,40 @@ names, the source classes stay binary compatible with the original ones.
 
 ## Source coverage
 
-- 711 app source files compile in this build and are
-  verified on the emulator: the APK installs, the app starts and reaches the
-  LIVE home screen with the channel list.
-- 1,060 other app source files are in `reference-pending/java` and come from
-  the original dex files at runtime.
+The build is hybrid: classes under `app/src/main/java` are compiled from
+source, and every other class of the original APK is loaded from the appended
+original dex files. `tools/source_coverage.py` measures that split instead of
+estimating it: it counts the source classes (`R`/`R$*` excluded) and the
+`.class` entries of `app/libs/xupertv-classes.jar` (the original APK classes,
+`compileOnly`), then ranks the packages that are still binary-only.
+
+Current snapshot (2026-12-20):
+
+- 529 source classes against 16,401 classes in the jar, so about 3.2% of the
+  app's classes are source-backed (530 when inner classes of source files are
+  included). The rest is binary-only.
+- Largest binary-only packages: `h8` (305), `com.request.result` (209), `ac`
+  (195), `l8` (192), `s8` (184), `c6` (133), `antlr` (131), `kd` (129).
+- The percentage is low because the jar holds every packaged library
+  (androidx, Kotlin, RxJava, Umeng, ...), not only app code. The ranking hides
+  known third-party prefixes; the rows that remain are mostly app or
+  obfuscated code.
+- The build is verified on the emulator: the APK installs, the app starts and
+  reaches the LIVE home screen with the channel list.
 - Known gap: the full Vineflower tree is syntactically valid but still has
   semantic errors (generics, synthetic members), so a 100% source build is not
   there yet.
+
+Run it (it is a report, it always exits 0):
+
+```
+python java-project/tools/source_coverage.py
+python java-project/tools/source_coverage.py --markdown   # for an issue or PR
+python java-project/tools/source_coverage.py --all-packages
+```
+
+`--all-packages` keeps third-party packages in the ranking; `--source-dir` and
+`--jar` point the tool at another tree.
 
 ## Update functionality removed
 
