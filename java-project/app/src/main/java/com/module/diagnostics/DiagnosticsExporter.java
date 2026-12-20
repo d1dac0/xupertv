@@ -103,6 +103,7 @@ public final class DiagnosticsExporter {
                 writeZip(zip, sources);
             } catch (IOException writeError) {
                 Log.e(TAG, "could not write " + zip, writeError);
+                DiagnosticsLog.append(TAG, "could not write " + zip + ": " + Log.getStackTraceString(writeError));
                 if (!zip.delete()) {
                     Log.w(TAG, "could not delete partial " + zip);
                 }

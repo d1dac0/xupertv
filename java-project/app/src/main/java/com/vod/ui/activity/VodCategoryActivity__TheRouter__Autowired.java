@@ -1,6 +1,11 @@
 package com.vod.ui.activity;
 
+import android.util.Log;
 import androidx.annotation.Keep;
+import com.module.diagnostics.DiagnosticsLog;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 import mc.i;
 import qc.b;
 
@@ -8,6 +13,19 @@ import qc.b;
 public class VodCategoryActivity__TheRouter__Autowired {
    public static final String TAG = "Created by kymjs, and APT Version is 1.2.1.";
    public static final String THEROUTER_APT_VERSION = "1.2.1";
+
+   /** Exception types already reported, so a broken injection is logged once. */
+   private static final Set<String> LOGGED_TYPES = Collections.synchronizedSet(new HashSet<String>());
+
+   private static void logOnce(Exception error, String field) {
+      if (error == null) {
+         return;
+      }
+      String type = error.getClass().getName();
+      if (LOGGED_TYPES.add(type)) {
+         DiagnosticsLog.append("TheRouter", "Failed to inject " + field + " (" + type + "): " + Log.getStackTraceString(error));
+      }
+   }
 
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    public static void autowiredInject(Object var0) {
@@ -46,6 +64,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var3.printStackTrace();
+               logOnce(var3, "extra_restrict");
             }
 
             label118: {
@@ -79,6 +98,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var27.printStackTrace();
+               logOnce(var27, "extra_category_index");
             }
 
             label131: {
@@ -112,6 +132,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var30.printStackTrace();
+               logOnce(var30, "extra_column_id");
             }
 
             label144: {
@@ -145,6 +166,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var33.printStackTrace();
+               logOnce(var33, "extra_parent_column_id");
             }
 
             label157: {
@@ -187,6 +209,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var36.printStackTrace();
+               logOnce(var36, "extra_category_selected_alias");
             }
 
             label170: {
@@ -220,6 +243,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var39.printStackTrace();
+               logOnce(var39, "extra_category_type");
             }
 
             label183: {
@@ -255,6 +279,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var42.printStackTrace();
+               logOnce(var42, "extra_column_code");
             }
 
             label196: {
@@ -290,6 +315,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
                }
 
                var45.printStackTrace();
+               logOnce(var45, "extra_column_name");
             }
 
             Exception var23;
@@ -326,6 +352,7 @@ public class VodCategoryActivity__TheRouter__Autowired {
             }
 
             var23.printStackTrace();
+            logOnce(var23, "extra_play_entrance");
          }
       }
    }

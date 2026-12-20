@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.util.Log;
+import com.module.diagnostics.DiagnosticsLog;
 import com.zhy.autolayout.AutoFrameLayout;
 
 public class VodDetailRootView extends AutoFrameLayout {
@@ -17,6 +18,7 @@ public class VodDetailRootView extends AutoFrameLayout {
          super.dispatchDraw(var1);
       } catch (RuntimeException var3) {
          Log.e("VodDetailRootView", "dispatchDraw failed for " + this, var3);
+         DiagnosticsLog.append("VodDetailRootView", "dispatchDraw failed for " + this + ": " + Log.getStackTraceString(var3));
          throw var3;
       }
    }

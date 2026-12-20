@@ -211,6 +211,7 @@ public final class PlaybackErrorReporter {
                 stream.flush();
             } catch (IOException writeError) {
                 Log.w(LOG_TAG, "could not write " + file, writeError);
+                DiagnosticsLog.append(LOG_TAG, "could not write " + file + ": " + Log.getStackTraceString(writeError));
             } finally {
                 if (stream != null) {
                     try {
