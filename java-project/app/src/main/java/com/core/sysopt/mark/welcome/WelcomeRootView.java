@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.widget.LinearLayout;
+import com.module.diagnostics.DiagnosticsLog;
 
 public class WelcomeRootView extends LinearLayout {
    public WelcomeRootView(Context var1, AttributeSet var2) {
@@ -19,6 +20,7 @@ public class WelcomeRootView extends LinearLayout {
          var4.append("find exception and view is ");
          var4.append(this);
          Log.e("WelcomeRootView", var4.toString());
+         DiagnosticsLog.append("WelcomeRootView", "dispatchDraw failed for " + this + ": " + Log.getStackTraceString(var3));
          throw var3;
       }
    }

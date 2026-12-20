@@ -14,7 +14,9 @@ import android.graphics.Bitmap.Config;
 import android.graphics.PorterDuff.Mode;
 import android.graphics.Shader.TileMode;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.widget.FrameLayout;
+import com.module.diagnostics.DiagnosticsLog;
 import com.widget.R$styleable;
 import com.widget.utils.DrawUtils;
 
@@ -172,6 +174,7 @@ public class ReflectItemView extends FrameLayout {
                }
             } catch (Exception var4) {
                var4.printStackTrace();
+               DiagnosticsLog.append("ReflectItemView", "drawShapePathCanvas failed: " + Log.getStackTraceString(var4));
                return;
             }
 
@@ -179,6 +182,7 @@ public class ReflectItemView extends FrameLayout {
                super.draw(var1);
             } catch (Exception var3) {
                var3.printStackTrace();
+               DiagnosticsLog.append("ReflectItemView", "super.draw failed: " + Log.getStackTraceString(var3));
                return;
             }
          }
@@ -187,6 +191,7 @@ public class ReflectItemView extends FrameLayout {
             this.drawRefleCanvas(var1);
          } catch (Exception var2) {
             var2.printStackTrace();
+            DiagnosticsLog.append("ReflectItemView", "drawRefleCanvas failed: " + Log.getStackTraceString(var2));
          }
       }
    }

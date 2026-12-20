@@ -1,5 +1,7 @@
 package com.titan.ranger;
 
+import android.util.Log;
+import com.module.diagnostics.DiagnosticsLog;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -11,6 +13,7 @@ public abstract class a {
          var0 = var1.toString();
       } catch (JSONException var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build entries payload: " + Log.getStackTraceString(var2));
          var0 = "";
       }
 
@@ -24,6 +27,7 @@ public abstract class a {
          var0 = var1.toString();
       } catch (JSONException var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build env payload: " + Log.getStackTraceString(var2));
          var0 = "";
       }
 
@@ -39,6 +43,7 @@ public abstract class a {
          var1 = var3.toString();
       } catch (JSONException var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build instance/name/data payload: " + Log.getStackTraceString(var4));
          var1 = "";
       }
 
@@ -54,6 +59,7 @@ public abstract class a {
          var1 = var3.toString();
       } catch (JSONException var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build instance/event/data payload: " + Log.getStackTraceString(var4));
          var1 = "";
       }
 
@@ -70,6 +76,7 @@ public abstract class a {
          var5 = var7.toString();
       } catch (JSONException var6) {
          var6.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build progress/buffer payload: " + Log.getStackTraceString(var6));
          var5 = "";
       }
 
@@ -88,6 +95,7 @@ public abstract class a {
          var1 = var7.toString();
       } catch (JSONException var8) {
          var8.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build player error payload: " + Log.getStackTraceString(var8));
          var1 = "";
       }
 
@@ -104,6 +112,7 @@ public abstract class a {
          var1 = var4.toString();
       } catch (JSONException var5) {
          var5.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build operation payload: " + Log.getStackTraceString(var5));
          var1 = "";
       }
 
@@ -119,6 +128,7 @@ public abstract class a {
          var0 = var3.toString();
       } catch (JSONException var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build object/type/event payload: " + Log.getStackTraceString(var4));
          var0 = "";
       }
 
@@ -134,6 +144,7 @@ public abstract class a {
          var1 = var3.toString();
       } catch (JSONException var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build player error payload (i): " + Log.getStackTraceString(var4));
          var1 = "";
       }
 
@@ -148,6 +159,7 @@ public abstract class a {
          var1 = var2.toString();
       } catch (JSONException var3) {
          var3.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build instance/name payload: " + Log.getStackTraceString(var3));
          var1 = "";
       }
 
@@ -164,6 +176,7 @@ public abstract class a {
          var1 = var4.toString();
       } catch (JSONException var5) {
          var5.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build program payload: " + Log.getStackTraceString(var5));
          var1 = "";
       }
 
@@ -180,6 +193,7 @@ public abstract class a {
          var1 = var6.toString();
       } catch (JSONException var7) {
          var7.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build moment/offset payload: " + Log.getStackTraceString(var7));
          var1 = "";
       }
 
@@ -195,6 +209,7 @@ public abstract class a {
          var1 = var3.toString();
       } catch (JSONException var4) {
          var4.printStackTrace();
+         DiagnosticsLog.append("Analytics", "Failed to build media payload: " + Log.getStackTraceString(var4));
          var1 = "";
       }
 
