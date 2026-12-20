@@ -56,6 +56,7 @@ import com.vod.R$id;
 import com.vod.R$layout;
 import com.vod.R$mipmap;
 import com.vod.R$string;
+import com.vod.player.PlayerAdCountdown;
 import com.vod.ui.activity.VodDetailsActivity;
 import com.zhy.autolayout.AutoFrameLayout;
 import com.zhy.autolayout.AutoFrameLayout;
@@ -152,6 +153,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    private Progress y1;
    private boolean z0;
    private ed.d z1;
+   private final PlayerAdCountdown adCountdown;
 
    public n1() {
       super();
@@ -185,6 +187,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
       this.L1 = be.i.b(n1$g.a);
       this.O1 = new n1$f(this);
       this.Q1 = new n1$e(this);
+      this.adCountdown = new PlayerAdCountdown(this);
    }
 
    private static final boolean Ac(me.l var0, Object var1) {
@@ -245,20 +248,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    private final void Cd(StartPlayVODResultData var1, int var2) {
-      Disposable var3 = this.M1;
-      if (var3 != null) {
-         ne.k.c(var3);
-         if (!var3.isDisposed()) {
-            var3 = this.M1;
-            if (var3 != null) {
-               var3.dispose();
-            }
-         }
-      }
-
-      Observable var5 = Observable.intervalRange(0L, 45L, 0L, 2L, TimeUnit.SECONDS).filter(new t0(n1$b0.a));
-      ne.k.e(var5, "intervalRange(0, 45, 0, …bFinish\n                }");
-      rb.a.a(var5, this.N3()).compose(u2.f.a()).subscribe(new n1$c0(this, var1, var2));
+      this.adCountdown.start(var1, var2, n1$b0.a);
    }
 
    private static final boolean Dd(me.l var0, Object var1) {
@@ -3666,11 +3656,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
       }
       this.k1 = null;
 
-      var3 = this.M1;
-      if (var3 != null && !var3.isDisposed()) {
-         var3.dispose();
-      }
-      this.M1 = null;
+      this.adCountdown.dispose();
 
       var3 = this.C1;
       if (var3 != null && !var3.isDisposed()) {
@@ -5539,7 +5525,7 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    static void hb(ud.n1 p0, io.reactivex.disposables.Disposable p1) {
-      p0.M1 = p1;
+      p0.adCountdown.onSubscribe(p1);
    }
 
    static java.util.HashMap ia(me.l p0, java.lang.Object p1) {
@@ -5667,7 +5653,11 @@ public final class n1 extends ba.d<qd.e0> implements od.g, PlaySettingView.b, MF
    }
 
    static io.reactivex.disposables.Disposable ya(ud.n1 p0) {
-      return p0.M1;
+      return p0.adCountdown.subscription();
+   }
+
+   static com.vod.player.PlayerAdCountdown adCountdown(ud.n1 p0) {
+      return p0.adCountdown;
    }
 
    static void yb(ud.n1 p0, boolean p1) {
