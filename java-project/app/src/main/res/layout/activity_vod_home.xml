@@ -8,7 +8,7 @@
         </FrameLayout>
         <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="match_parent">
             <TextView android:textSize="21.0sp" android:textColor="@color/color_font_main" android:id="@id/mTextAppName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7.0dp" android:text="@string/app_name" />
-            <TextView android:textSize="13.0sp" android:textColor="@color/color_b3b3b3" android:layout_gravity="center_vertical" android:id="@id/mTextAreaFlag" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7.0dp" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:layout_gravity="center_vertical" android:id="@id/mTextAreaFlag" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7.0dp" />
         </LinearLayout>
     </com.core.sysopt.mark.live.NotificationBarRootView>
     <com.vod.view.NotificationBar android:gravity="right" android:layout_gravity="right" android:orientation="horizontal" android:id="@id/mNotificationBar" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-40.0dp" android:layout_marginTop="23.0dp" android:layout_marginRight="60.0dp" />
