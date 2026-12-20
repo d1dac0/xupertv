@@ -117,6 +117,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
    private boolean l0;
    private int m0;
    private int n0;
+   private final HomeKeyRouter keyRouter = new HomeKeyRouter(this);
    private final h o0;
    private final h p0;
    private final HomeActivity$p q0;
@@ -1003,19 +1004,7 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public boolean dispatchKeyEvent(KeyEvent var1) {
-      ne.k.f(var1, "event");
-      if (var1.isLongPress()) {
-         this.n0 = var1.getKeyCode();
-      }
-
-      if (var1.getKeyCode() != this.n0 && var1.getAction() == 0) {
-         this.n0 = var1.getKeyCode();
-         dd.d.c(String.valueOf(var1.getKeyCode()), "start");
-      } else if (var1.getAction() == 1) {
-         this.n0 = 0;
-         dd.d.c(String.valueOf(var1.getKeyCode()), "stop");
-      }
-
+      this.keyRouter.dispatchKeyEvent(var1);
       return super.dispatchKeyEvent(var1);
    }
 
@@ -1352,138 +1341,12 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    @Override
    public boolean onKeyDown(int var1, KeyEvent var2) {
-      ne.k.f(var2, "event");
-      StringBuilder var7 = new StringBuilder();
-      var7.append("c");
-      var7.append(var1);
-      u2.e.e(2, var7.toString());
-      boolean var3 = true;
-      boolean var5;
-      if (var1 == 82 && var2.getAction() == 0) {
-         jc.a var13 = this.N;
-         boolean var6;
-         if (var13 != null) {
-            var6 = var13.u();
-         } else {
-            var6 = false;
-         }
-
-         var5 = var6;
-         if (var6) {
-            return true;
-         }
-      } else {
-         var5 = false;
-      }
-
-      boolean var11;
-      label85: {
-         if (var1 != 19) {
-            if (var1 != 20) {
-               var11 = var5;
-               break label85;
-            }
-
-            if (((NotificationBar)this.t6(R$id.mNotificationBar)).getFocusedChild() != null) {
-               x var14 = this.I;
-               if (var14 != null) {
-                  var14.m(false);
-               }
-
-               this.J6(false);
-               ((VerticalGridView)this.t6(R$id.mGridTab)).requestFocus();
-            } else {
-               int var4 = R$id.mGridTab;
-               var11 = var5;
-               if (((VerticalGridView)this.t6(var4)).getFocusedChild() == null) {
-                  break label85;
-               }
-
-               var11 = var5;
-               if (((VerticalGridView)this.t6(var4)).getSelectedPosition() != ((VerticalGridView)this.t6(var4)).getChildCount() - 1) {
-                  break label85;
-               }
-            }
-         } else {
-            int var8 = R$id.mGridTab;
-            var11 = var5;
-            if (((VerticalGridView)this.t6(var8)).getFocusedChild() == null) {
-               break label85;
-            }
-
-            var11 = var5;
-            if (((VerticalGridView)this.t6(var8)).getSelectedPosition() != 0) {
-               break label85;
-            }
-
-            x var15 = this.I;
-            if (var15 != null) {
-               var15.m(true);
-            }
-
-            this.J6(true);
-            if (!this.R6(0) && !this.R6(1)) {
-               ((NotificationBar)this.t6(R$id.mNotificationBar)).t();
-            } else {
-               ((NotificationBar)this.t6(R$id.mNotificationBar)).m();
-            }
-         }
-
-         var11 = true;
-      }
-
-      var5 = var11;
-      if (!var11) {
-         var5 = var11;
-         if (this.O.sa()) {
-            var5 = this.O.onKeyDown(var1, var2);
-         }
-      }
-
-      var11 = var5;
-      if (!var5) {
-         int var9 = R$id.mViewPager;
-         var11 = var5;
-         if (((ViewPager2)this.t6(var9)).getCurrentItem() < this.L.size()) {
-            label62: {
-               u8.h var16 = this.J;
-               if (var16 != null) {
-                  aa.b var17 = var16.d(((ViewPager2)this.t6(var9)).getCurrentItem());
-                  if (var17 != null && var17.b5()) {
-                     break label62;
-                  }
-               }
-
-               var3 = false;
-            }
-
-            var11 = var5;
-            if (var3) {
-               u8.h var18 = this.J;
-               ne.k.c(var18);
-               aa.b var19 = var18.d(((ViewPager2)this.t6(var9)).getCurrentItem());
-               ne.k.c(var19);
-               var11 = var19.onKeyDown(var1, var2);
-            }
-         }
-      }
-
-      if (!var11) {
-         var11 = super.onKeyDown(var1, var2);
-      }
-
-      return var11;
+      boolean var3 = this.keyRouter.onKeyDown(var1, var2);
+      return var3 ? var3 : super.onKeyDown(var1, var2);
    }
 
    public boolean onKeyUp(int var1, KeyEvent var2) {
-      ne.k.f(var2, "event");
-      boolean var3;
-      if (this.O.sa()) {
-         var3 = this.O.ta(var1, var2);
-      } else {
-         var3 = false;
-      }
-
+      boolean var3 = this.keyRouter.onKeyUp(var1, var2);
       return var3 ? var3 : super.onKeyUp(var1, var2);
    }
 
@@ -1887,6 +1750,29 @@ public final class HomeActivity extends com.module.basemvp.a implements v8.a, r9
 
    public static final t z6(HomeActivity var0) {
       return var0.O;
+   }
+
+   // Package-private bridges for HomeKeyRouter. These only widen access for
+   // the collaborator; the original fields, methods and synthetic accessors
+   // above stay exactly as they were.
+   final jc.a keyRouterMenu() {
+      return this.N;
+   }
+
+   final ArrayList keyRouterTabData() {
+      return this.L;
+   }
+
+   final int keyRouterLastKeyCode() {
+      return this.n0;
+   }
+
+   final void keyRouterLastKeyCode(int var1) {
+      this.n0 = var1;
+   }
+
+   final boolean keyRouterTabHasPosition(int var1) {
+      return this.R6(var1);
    }
 
    static void r7(HomeActivity var0, boolean var1, boolean var2, int var3, Object var4) {
