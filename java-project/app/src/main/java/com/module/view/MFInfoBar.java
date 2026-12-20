@@ -1522,4 +1522,18 @@ public final class MFInfoBar extends AutoFrameLayout {
 
       return var2;
    }
+
+   public static void v0(MFInfoBar p0, AssetData p1, int p2, String p3, boolean p4, int p5, Object p6) {
+      if ((p5 & 8) != 0) {
+         p4 = true;
+      }
+      p0.u0(p1, p2, p3, p4);
+   }
+
+   public static void N0(MFInfoBar p0, int p1, boolean p2, int p3, Object p4) {
+      if ((p3 & 2) != 0) {
+         p2 = true;
+      }
+      p0.M0(p1, p2);
+   }
 }
