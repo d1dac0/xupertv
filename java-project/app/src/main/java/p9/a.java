@@ -6,7 +6,9 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.util.Log;
 import com.mobile.bean.UpdateBean;
+import com.module.diagnostics.DiagnosticsLog;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -153,6 +155,7 @@ public class a {
                  .getPackageInfo(this.mContext.getPackageName(), 0);
          return info.versionName != null ? info.versionName : "";
       } catch (Exception e) {
+         DiagnosticsLog.append("Update", "Could not read installed version: " + Log.getStackTraceString(e));
          return "";
       }
    }

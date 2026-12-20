@@ -3,6 +3,8 @@ package com.ixuea.android.downloader.db;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
+import com.module.diagnostics.DiagnosticsLog;
 import java.util.ArrayList;
 import java.util.List;
 import y7.a;
@@ -86,6 +88,7 @@ public final class DefaultDownloadDBController implements b {
          }
       } catch (Exception var9) {
          var9.printStackTrace();
+         DiagnosticsLog.append("DownloadDb", "Failed to load download list: " + Log.getStackTraceString(var9));
       } finally {
          if (var3 != null) {
             var3.close();
@@ -138,6 +141,7 @@ public final class DefaultDownloadDBController implements b {
          }
       } catch (Exception var3) {
          var3.printStackTrace();
+         DiagnosticsLog.append("DownloadDb", "Failed to load download info for id " + var1 + ": " + Log.getStackTraceString(var3));
       } finally {
          if (var4 != null) {
             var4.close();

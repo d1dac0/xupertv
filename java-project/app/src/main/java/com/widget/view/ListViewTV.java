@@ -3,8 +3,10 @@ package com.widget.view;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
+import com.module.diagnostics.DiagnosticsLog;
 
 public class ListViewTV extends ListView {
    WidgetTvViewBring mWidgetTvViewBring;
@@ -32,6 +34,7 @@ public class ListViewTV extends ListView {
          super.dispatchDraw(var1);
       } catch (Exception var2) {
          var2.printStackTrace();
+         DiagnosticsLog.append("ListViewTV", "dispatchDraw failed: " + Log.getStackTraceString(var2));
       }
    }
 

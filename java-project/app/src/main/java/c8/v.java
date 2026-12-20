@@ -2,6 +2,7 @@ package c8;
 
 import android.content.Context;
 import android.text.TextUtils;
+import android.util.Log;
 import cc.l0;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
@@ -10,6 +11,7 @@ import com.live.bean.ReserveDate;
 import com.live.db.LiveEpgDao;
 import com.live.db.LiveReserveDao;
 import com.live.db.ReservationList;
+import com.module.diagnostics.DiagnosticsLog;
 import com.request.bean.BackProgram;
 import com.request.bean.ChannelEpg;
 import com.request.bean.EpgProgram;
@@ -85,6 +87,7 @@ public final class v implements xb.a {
             }
          } catch (JsonSyntaxException var6) {
             var6.printStackTrace();
+            DiagnosticsLog.append("Epg", "Failed to parse EPG JSON for channel " + var1 + " on " + var2 + ": " + Log.getStackTraceString(var6));
             return null;
          }
 
@@ -283,6 +286,7 @@ public final class v implements xb.a {
          d8.a.h();
       } catch (Exception var9) {
          var9.printStackTrace();
+         DiagnosticsLog.append("Epg", "Failed to import EPG file " + var1 + ": " + Log.getStackTraceString(var9));
       }
    }
 
@@ -954,6 +958,7 @@ public final class v implements xb.a {
             this.i0(var1);
          } catch (Exception var2) {
             var2.printStackTrace();
+            DiagnosticsLog.append("Epg", "Failed to load EPG file " + var1 + ": " + Log.getStackTraceString(var2));
          }
       }
    }
