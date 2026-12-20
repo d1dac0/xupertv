@@ -9,12 +9,12 @@ public class UmengPush implements Serializable {
    // Values recovered from the original dex (Kotlin const val fields lost by
    // the decompiler). Without these every message type is null at runtime and
    // the message center routes every item to the wrong dialog.
-   public static String ALREADY_READ = "1";
-   public static String TYPE_EVENT = "4";
-   public static String TYPE_LOGIN = "2";
-   public static String TYPE_ORDER = "1";
-   public static String TYPE_UPGRADE = "3";
-   public static String UN_READ = "0";
+   public static final String ALREADY_READ = "1";
+   public static final String TYPE_EVENT = "4";
+   public static final String TYPE_LOGIN = "2";
+   public static final String TYPE_ORDER = "1";
+   public static final String TYPE_UPGRADE = "3";
+   public static final String UN_READ = "0";
    @Column(name = "contentId")
    private String contentId;
    @Column(name = "extArgs")
